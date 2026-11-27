@@ -46,3 +46,6 @@
 [submodule "PI-24"]
 	path = PI-24
 	url = https://github.com/Heitor-Lisboa/ARCH
+[submodule "PI-01"]
+	path = PI-01
+	url = https://github.com/JacksonDev-BR/Projeto-AcervosLiterarios
