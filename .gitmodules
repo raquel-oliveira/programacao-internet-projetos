@@ -43,3 +43,6 @@
 [submodule "PI-26"]
 	path = PI-26
 	url = https://github.com/ELIEnais-sudo/projeto_tasks
+[submodule "PI-24"]
+	path = PI-24
+	url = https://github.com/Heitor-Lisboa/ARCH
