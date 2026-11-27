@@ -49,3 +49,30 @@
 [submodule "PI-01"]
 	path = PI-01
 	url = https://github.com/JacksonDev-BR/Projeto-AcervosLiterarios
+[submodule "PI-02"]
+	path = PI-02
+	url = https://github.com/papageno02/Projecto-de-Agenda-Escolar-IFRN.git
+[submodule "PI-03"]
+	path = PI-03
+	url = https://github.com/LaedsonS/SICAM-LAMAC.git
+[submodule "PI-04"]
+	path = PI-04
+	url = https://github.com/santdev-ux/projeto-tasks
+[submodule "PI-05"]
+	path = PI-05
+	url = https://github.com/pedroarthurgt/Projeto-de-PDS
+[submodule "PI-06"]
+	path = PI-06
+	url = https://github.com/istorabct123/IFQUEST.git
+[submodule "PI-07"]
+	path = PI-07
+	url = https://github.com/jgus07/biblioteca_projeto
+[submodule "PI-08"]
+	path = PI-08
+	url = https://github.com/teteu440/Projeto-Barbearia.git
+[submodule "PI-09"]
+	path = PI-09
+	url = https://github.com/AtlasGab/projeto_inventario
+[submodule "PI-10"]
+	path = PI-10
+	url = https://github.com/Thauan-Lima/PSAON.git
