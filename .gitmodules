@@ -76,3 +76,6 @@
 [submodule "PI-10"]
 	path = PI-10
 	url = https://github.com/Thauan-Lima/PSAON.git
+[submodule "PI-11"]
+	path = PI-11
+	url = https://github.com/ericcaetano-crypto/Ecodenuncia.git
