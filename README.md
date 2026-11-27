@@ -1,5 +1,8 @@
 # Programação para Internet
 
+Repositório agregador dos projetos da disciplina *Programação para internet*. 
+Esse repositório apenas guarda um ponteiro para um commit específico de cada projeto.
+
 ### Projetos do 4 ano:
 - PI-01	Acervos Literarios
 - PI-02	SISTEMA DE AGENDA ONLINE PARA PROFESSORES DO IFRN - SÃO GONÇALO DO AMARANTE
@@ -29,3 +32,22 @@
 - PI-25	Planejamento Integrado do IF (PLANIF)
 - PI-26	Sistema de Reserva de Cadeiras para Auditório
 - PI-27	ADM NUARTE - Gerenciamento NUART
+
+## Primeira vez 
+### Para clonar o projeto com todos os submodulos
+`git clone --recurse-submodules https://github.com/raquel-oliveira/programacao-internet-projetos.git`
+
+ou (caso esteja com pressa e quero clonar os submodules em paralelo):
+`git clone --recurse-submodules -j8 https://github.com/raquel-oliveira/programacao-internet-projetos.git`
+
+### Clonou sem `--recursive-submodules`?
+As pastas estarão vazias. Rode:
+`git submodule update --init --recursive`
+
+### Para clonar apenas um projeto/submodule
+Substitua o termo 'PI_XX' com o nome da pasta e rode:
+`git submodule update --init PI-XX`
+
+## Atualização
+### Para atualizar todos os projetos
+`git submodule update --remote --recursive`
