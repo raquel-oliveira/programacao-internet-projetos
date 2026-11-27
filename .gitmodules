@@ -5,7 +5,7 @@
 	path = PI-18
 	url = https://github.com/RoFenix9/Gerenciamento_tarefas_Rodrigo_Kauany.git
 [submodule "27"]
-	path = 27
+	path = PI-27
 	url = https://github.com/hadassa-pixel/PROJETO.PI
 [submodule "PI-13"]
 	path = PI-13
