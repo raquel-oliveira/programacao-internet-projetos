@@ -70,3 +70,20 @@ git submodule update --init "2026 4V/PI-XX"
 
 ### Para atualizar só um projeto
 `git submodule update --remote "2026 3M/PI-XX"`
+
+## Sincronizar com o que está commitado aqui (depois de um git pull)
+
+Quando alguém atualiza os ponteiros e você dá git pull neste repositório, os submodules não mudam sozinhos. Rode:
+
+```bash
+git pull
+git submodule update --init --recursive
+```
+
+Ou faça tudo de uma vez:
+
+`git pull --recurse-submodules`
+
+Caso queira que o `git pull`, `git checkout` etc. sempre atualizem os submodules automaticamente, rode:
+
+`git config submodule.recurse true`
