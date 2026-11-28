@@ -38,14 +38,17 @@ Esse repositório apenas guarda um ponteiro para um commit específico de cada p
 `git clone --recurse-submodules https://github.com/raquel-oliveira/programacao-internet-projetos.git`
 
 ou (caso esteja com pressa e quero clonar os submodules em paralelo):
+
 `git clone --recurse-submodules -j8 https://github.com/raquel-oliveira/programacao-internet-projetos.git`
 
 ### Clonou sem `--recursive-submodules`?
 As pastas estarão vazias. Rode:
+
 `git submodule update --init --recursive`
 
 ### Para clonar apenas um projeto/submodule
 Substitua o termo 'PI_XX' com o nome da pasta e rode:
+
 `git submodule update --init PI-XX`
 
 ## Atualização
