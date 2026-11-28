@@ -46,11 +46,27 @@ As pastas estarão vazias. Rode:
 
 `git submodule update --init --recursive`
 
-### Para clonar apenas um projeto/submodule
-Substitua o termo 'PI_XX' com o nome da pasta e rode:
+### Para clonar apenas uma turma ou só um projeto
 
-`git submodule update --init PI-XX`
+```bash
+git https://github.com/raquel-oliveira/programacao-internet-projetos.git
+cd programacao-internet
+
+# só a turma 3M
+git submodule update --init --recursive "2026 3M/"
+
+# só um projeto específico
+git submodule update --init "2026 4V/PI-XX"
+```
 
 ## Atualização
 ### Para atualizar todos os projetos
 `git submodule update --remote --recursive`
+
+### Para atualizar só uma turma
+
+`git submodule update --remote "2026 3M/"
+`
+
+### Para atualizar só um projeto
+`git submodule update --remote "2026 3M/PI-XX"`
