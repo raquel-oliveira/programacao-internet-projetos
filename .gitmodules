@@ -79,3 +79,6 @@
 [submodule "PI-11"]
 	path = 2026 4V/PI-11
 	url = https://github.com/ericcaetano-crypto/Ecodenuncia.git
+[submodule "2026 3M/PI-27-2"]
+	path = 2026 3M/PI-27-2
+	url = https://github.com/Hadassa-pixel/NUARTE
