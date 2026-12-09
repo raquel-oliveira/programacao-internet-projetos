@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap align-items-center pt-3 pb-2 mb-3 border-bottom gap-2">
+    <h1 class="h2 mb-0">{{ titulo }}</h1>
+    <a href="{% url 'listar_materiais' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Voltar
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-3 p-md-4">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-12">
+                    <label for="nome" class="form-label fw-semibold">Nome do Material *</label>
+                    <input type="text" class="form-control" id="nome" name="nome" value="{{ material.nome|default:'' }}" required>
+                </div>
+
+                <div class="col-12">
+                    <label for="descricao" class="form-label fw-semibold">Descrição</label>
+                    <textarea class="form-control" id="descricao" name="descricao" rows="3">{{ material.descricao|default:'' }}</textarea>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="quantidade" class="form-label fw-semibold">Quantidade em Estoque *</label>
+                    <input type="number" class="form-control" id="quantidade" name="quantidade" min="0" value="{{ material.quantidade|default:0 }}" required>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="estoque_minimo" class="form-label fw-semibold">Estoque Mínimo *</label>
+                    <input type="number" class="form-control" id="estoque_minimo" name="estoque_minimo" min="0" value="{{ material.estoque_minimo|default:5 }}" required>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg me-1"></i> Salvar
+                </button>
+                <a href="{% url 'listar_materiais' %}" class="btn btn-light border">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Notificações | PLANIF{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/agenda.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="comp comp--form">
+  <h1>Notificações</h1>
+  <p>Calendário: <strong>{{ calendario_ativo.nome }}</strong></p>
+
+  <h2>Seus lembretes</h2>
+  {% if lembretes %}
+    <ul class="lembretes">
+      {% for n in lembretes %}
+        <li class="lembrete{% if n.data_envio <= agora and not n.lida %} lembrete--novo{% endif %}">
+          <span class="lembrete__info">
+            <span>{{ n.compromisso.titulo }}</span>
+            <small>
+              {{ n.compromisso.data|date:"d/m/Y" }} às {{ n.compromisso.horario|time:"H:i" }}
+              · {{ n.compromisso.get_antecedencia_notificacao_display }}
+            </small>
+          </span>
+          <small>Aviso em {{ n.data_envio|date:"d/m/Y H:i" }}</small>
+        </li>
+      {% endfor %}
+    </ul>
+    <form method="post" action="{% url 'marcar_lidas' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn--neutro">Marcar todas como lidas</button>
+    </form>
+  {% else %}
+    <p class="vazio">Nenhum lembrete neste calendário.</p>
+  {% endif %}
+</section>
+{% endblock %}

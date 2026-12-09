@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planif | {% block titulo %}Recuperar senha{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    <main class="login-page">
+        <section class="login-card">
+            <header class="brand">
+                <div class="brand__logo">
+                    <img src="{% static 'img/logoPlanif.jpeg' %}" alt="Logo do Planif" class="brand__icon">
+                    <h1 class="brand__name">PLANIF</h1>
+                </div>
+            </header>
+            {% block conteudo %}{% endblock %}
+        </section>
+    </main>
+</body>
+</html>

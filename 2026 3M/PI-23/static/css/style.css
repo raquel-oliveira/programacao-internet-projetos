@@ -1,0 +1,990 @@
+
+/* ==========================================================================
+   Variáveis
+   ========================================================================== */
+   :root {
+    --azul: #3B7DE0;
+    --branco: #FFFFFF;
+    --vermelho: #E0473B;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+   body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--azul);
+    padding: 16px 40px;
+    color: var(--branco);
+}
+
+.nome-empresa {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-links a {
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.navbar-links a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.btn-entrar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    border: none;
+    color: var(--branco);
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-entrar svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* ==========================================================================
+   Página inicial (dashboard)
+   ========================================================================== */
+.cabecalho {
+    text-align: center;
+    padding: 50px 20px;
+    background: #F3F6FB;
+}
+
+.cabecalho h1 {
+    margin: 0 0 8px;
+}
+
+.cabecalho p {
+    margin: 4px 0;
+    color: #000000;
+}
+
+.btn-cta {
+    display: inline-block;
+    margin-top: 16px;
+    background: var(--azul);
+    color: white;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 24px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.servicos {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.servicos h2 {
+    margin-bottom: 18px;
+}
+
+.lista-servicos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.lista-servicos li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #333;
+}
+
+.lista-servicos .icone {
+    font-size: 17px;
+}
+
+.quadro {
+    background: #AEC6F5;
+    border-radius: 16px;
+    padding: 12px 20px;
+    max-width: 320px;
+    margin: 40px auto 0;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Login e Cadastro
+   ========================================================================== */
+.pagina-login,
+.cad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 80vh;
+    padding: 30px 16px;
+    box-sizing: border-box;
+    background: #F3F6FB;
+}
+
+.card-login,
+.formCad {
+    box-sizing: border-box;
+    width: 100%;
+    background: var(--branco);
+    border-radius: 16px;
+    padding: 40px 32px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.card-login {
+    max-width: 384px;
+}
+
+.formCad {
+    max-width: 432px;
+}
+
+.logo-login {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.card-login h1,
+.formCad h1 {
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+.subtitulo-cad {
+    color: #666;
+    font-size: 14px;
+    margin: 0 0 24px;
+}
+
+/* Formulário de login */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: left;
+}
+
+/* Formulário de cadastro */
+.formCad form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: left;
+}
+
+/* Os campos do form.as_p ficam dentro de parágrafos */
+.formCad form p {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0;
+}
+
+.formulario label,
+.formCad form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--azul);
+}
+
+/* Campos de entrada */
+.formulario input,
+.formCad form input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #D5DCEB;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    background: #FFFFFF;
+}
+
+.formulario input:focus,
+.formCad form input:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(59, 125, 224, 0.12);
+}
+
+/* Instruções e erros do Django */
+.formCad form .helptext {
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #666;
+}
+
+.formCad form ul {
+    margin: 5px 0 0;
+    padding-left: 20px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #666;
+}
+
+.formCad form .errorlist {
+    color: #C62828;
+    font-size: 12px;
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* Botões de login e cadastro */
+.btn-login,
+.cadEnviar {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 8px;
+    background: var(--azul);
+    color: var(--branco);
+    border: none;
+    padding: 12px;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-login:hover,
+.cadEnviar:hover {
+    background: #2D68C3;
+    box-shadow: 0 0 4px rgba(27, 70, 134, 0.4);
+}
+
+/* Mensagens e links secundários */
+.link-secundario {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #666;
+    text-align: center;
+}
+
+.link-secundario a {
+    color: var(--vermelho);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-secundario a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   Navbar — adaptação a telas pequenas
+   ========================================================================== */
+.navbar {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.navbar-links {
+    flex-wrap: wrap;
+    row-gap: 6px;
+}
+
+.navbar-right form {
+    margin: 0;
+}
+
+button.btn-entrar {
+    font-family: inherit;
+}
+
+a.btn-entrar {
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Mensagens (sucesso / erro) — exibidas pelo base.html
+   ========================================================================== */
+.mensagens {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.alerta {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-weight: 600;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+}
+
+.alerta-success {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+.alerta-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #fca5a5;
+}
+
+/* ==========================================================================
+   Páginas internas (produtos, pedidos, usuários)
+   ========================================================================== */
+.pagina-container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.titulo-secao {
+    color: #1e3a8a;
+    border-left: 5px solid #2563eb;
+    padding-left: 12px;
+    margin: 0 0 20px;
+    font-size: 1.5rem;
+}
+
+.subtitulo-secao {
+    color: #1e3a8a;
+    margin: 0 0 12px;
+}
+
+.texto-vazio {
+    color: #64748b;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.card-produto {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-icone { font-size: 2.2rem; margin-bottom: 10px; }
+.card-titulo { font-size: 1.15rem; font-weight: 700; color: #1e293b; margin: 0 0 6px; }
+.card-desc { font-size: 0.9rem; color: #64748b; margin-bottom: 12px; }
+.card-preco { font-size: 1.4rem; font-weight: 800; color: #2563eb; margin-bottom: 12px; }
+
+.btn-pedir {
+    display: block;
+    text-align: center;
+    background: #2563eb;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-pedir:hover { background: #1d4ed8; }
+
+/* Ajustes específicos da tela de pedidos (mesma identidade visual) */
+.pagina-pedidos .cards-grid { margin-bottom: 30px; }
+
+.pagina-pedidos .card-produto {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pagina-pedidos .card-produto:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 15px rgba(37, 99, 235, 0.12);
+    border-color: #93c5fd;
+}
+
+.pagina-pedidos .card-titulo { font-size: 1.1rem; }
+.pagina-pedidos .card-desc { font-size: 0.85rem; min-height: 36px; }
+.pagina-pedidos .card-preco { font-size: 1.35rem; margin-bottom: 15px; }
+
+/* Administração de produtos */
+.admin-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.admin-box h3 { margin-top: 0; color: #1e3a8a; }
+
+.admin-box input,
+.campo-grupo input,
+.campo-grupo select,
+.campo-grupo textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.admin-box input {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+}
+
+.admin-form-linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-form-linha input { margin: 0; }
+.admin-form-linha .campo-preco { width: 110px; }
+
+.form-novo-produto { margin-bottom: 20px; }
+
+.admin-produto {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 10px;
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.admin-produto form { margin: 0; }
+
+.btn-salvar,
+.btn-excluir,
+.btn-secundario {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.btn-salvar { background: #16a34a; }
+.btn-excluir { background: #dc2626; }
+.btn-secundario { background: #475569; }
+
+/* Controle de quantidade */
+.controle-qtd {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #f8fafc;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-qtd {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: #2563eb;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.btn-qtd:hover { background: #1d4ed8; }
+
+.qtd-input {
+    width: 45px;
+    text-align: center;
+    border: none;
+    background: transparent;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #0f172a;
+    -moz-appearance: textfield;
+}
+
+.qtd-input::-webkit-outer-spin-button,
+.qtd-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Checkout */
+.box-checkout {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+}
+
+.box-checkout h3 { margin-top: 0; color: #1e3a8a; }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    min-width: 0;
+}
+
+.campo-grupo label {
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+.campo-grupo input,
+.campo-grupo select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.campo-troco {
+    max-width: 300px;
+    margin-top: 10px;
+}
+
+.box-pix {
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.box-pix strong { color: #1e3a8a; display: block; }
+.box-pix small { display: block; color: #475569; }
+.chave-pix { font-size: 1.15rem; font-weight: 700; color: #0f172a; }
+
+.btn-copiar {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-copiar:hover { background: #1d4ed8; }
+
+.rodape-checkout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.total-box { font-size: 1.4rem; color: #0f172a; }
+.total-box span { color: #16a34a; font-weight: 800; }
+
+.btn-finalizar {
+    width: 100%;
+    background: #16a34a;
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-finalizar:hover { background: #15803d; }
+
+/* Lista de pedidos */
+.lista-pedidos {
+    display: grid;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.card-pedido {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-left: 6px solid #2563eb;
+    border-radius: 10px;
+    padding: 18px 22px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.card-pedido.status-EM_ROTA { border-left-color: #d97706; }
+.card-pedido.status-ENTREGUE { border-left-color: #16a34a; }
+.card-pedido.status-CANCELADO { border-left-color: #dc2626; }
+
+.pedido-info { flex: 1 1 280px; min-width: 0; }
+.pedido-titulo { font-weight: 800; font-size: 1.1rem; color: #1e293b; }
+.pedido-itens { margin: 6px 0; color: #334155; }
+.pedido-detalhe { font-size: 0.9rem; color: #64748b; margin-top: 4px; overflow-wrap: anywhere; }
+
+.pedido-lateral {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex: 0 1 280px;
+    min-width: 0;
+}
+
+.pedido-total { font-size: 1.2rem; font-weight: 800; color: #16a34a; }
+
+.badge-status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-EM_ROTA { background: #fef3c7; color: #92400e; }
+.badge-ENTREGUE { background: #dcfce7; color: #166534; }
+.badge-CANCELADO { background: #fee2e2; color: #991b1b; }
+
+.pedido-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.pedido-acoes form { margin: 0; }
+
+.form-atribuir {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.form-atribuir select {
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    max-width: 100%;
+}
+
+.btn-acao {
+    font-size: 0.95rem;
+    padding: 6px 12px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: inherit;
+}
+
+.btn-acao:hover { background: #1d4ed8; }
+.btn-acao.perigo { background: #dc2626; }
+.btn-acao.perigo:hover { background: #b91c1c; }
+.btn-acao.sucesso { background: #16a34a; }
+.btn-acao.sucesso:hover { background: #15803d; }
+
+/* Painel do administrador: filtros e resumo por entregador */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.filtros label { display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
+.filtros select { padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; max-width: 100%; }
+
+.resumo-entregadores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.chip-entregador {
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    border-radius: 20px;
+    padding: 6px 14px;
+    color: #1e3a8a;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.chip-entregador strong { color: #2563eb; }
+
+/* Gerenciamento de usuários */
+.lista-usuarios { display: grid; gap: 12px; margin-bottom: 30px; }
+
+.card-usuario {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-usuario.inativo { opacity: 0.65; background: #f8fafc; }
+.usuario-dados { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.usuario-dados strong { color: #1e293b; }
+.usuario-dados small { display: block; color: #64748b; }
+.usuario-acoes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.usuario-acoes form { margin: 0; }
+
+.badge-perfil {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.badge-perfil.administrador { background: #ede9fe; color: #5b21b6; }
+.badge-perfil.entregador { background: #fef3c7; color: #92400e; }
+.badge-perfil.cliente { background: #dbeafe; color: #1e40af; }
+
+.form-admin {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 560px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.form-admin p { display: flex; flex-direction: column; margin: 0 0 14px; }
+.form-admin label { font-weight: 600; color: #334155; margin-bottom: 6px; }
+.form-admin input,
+.form-admin select {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.form-admin .errorlist { color: #991b1b; margin: 0 0 6px; padding-left: 18px; font-size: 0.9rem; }
+.form-admin .helptext { color: #64748b; font-size: 0.8rem; margin-top: 4px; }
+
+/* Contato */
+.contato-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+}
+
+.contato-titulo { color: #1e3a8a; font-size: 2rem; margin-bottom: 10px; }
+.contato-sub { color: #64748b; font-size: 1.05rem; margin-bottom: 35px; }
+
+.contato-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.card-contato {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 30px 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.card-contato .contato-icone { font-size: 3rem; }
+.card-contato h3 { color: #1e293b; margin: 10px 0; font-size: 1.3rem; }
+.card-contato p { color: #475569; margin-bottom: 20px; font-size: 1rem; }
+
+.btn-whats,
+.btn-insta {
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.btn-whats { background: #25D366; }
+.btn-whats:hover { background: #1ebe5d; }
+.btn-insta { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.btn-insta:hover { opacity: 0.9; }
+
+/* Páginas de erro (403 / 404) */
+.pagina-erro { text-align: center; padding: 60px 20px; }
+.pagina-erro h1 { color: #1e3a8a; font-size: 2.2rem; margin-bottom: 8px; }
+.pagina-erro p { color: #64748b; margin-bottom: 24px; }
+
+.link-rodape { color: inherit; text-decoration: underline; }
+
+/* ==========================================================================
+   Responsividade
+   ========================================================================== */
+@media (max-width: 720px) {
+    .navbar {
+        justify-content: center;
+        padding: 10px 14px;
+    }
+
+    .nome-empresa {
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 6px 16px;
+    }
+
+    .form-grid { grid-template-columns: minmax(0, 1fr); }
+    .box-checkout { padding: 18px; }
+    .pagina-container { margin: 20px auto; }
+    .titulo-secao { font-size: 1.3rem; }
+
+    .card-pedido { flex-direction: column; }
+    .pedido-info { flex-basis: auto; }
+    .pedido-lateral { align-items: flex-start; text-align: left; flex-basis: auto; width: 100%; }
+    .pedido-acoes, .form-atribuir { justify-content: flex-start; }
+    .contato-titulo { font-size: 1.6rem; }
+}
+
+@media (max-width: 480px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .admin-form-linha input,
+    .admin-produto input[type="text"] { width: 100%; box-sizing: border-box; }
+    .admin-form-linha .campo-preco { width: 100%; }
+    .btn-salvar, .btn-excluir { width: 100%; text-align: center; }
+    .box-pix { flex-direction: column; align-items: flex-start; }
+    .card-usuario { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
+
+/* ==========================================================================
+   Rodapé
+   ========================================================================== */
+   .rodape {
+    width: 100%;
+    text-align: center;
+    padding: 20px 16px;
+    box-sizing: border-box;
+    background: var(--branco);
+    border-top: 1px solid #E2E8F0;
+    color: #555;
+    font-size: 13px;
+}
+
+.rodape p {
+    margin: 4px 0;
+}

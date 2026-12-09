@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Excluir | PLANIF{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/agenda.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="comp comp--form">
+  <h1>Excluir {{ nome }}</h1>
+  <p>Tem certeza que deseja excluir <strong>{{ obj.titulo }}</strong>? Essa ação não pode ser desfeita.</p>
+
+  <form method="post" class="formulario__acoes">
+    {% csrf_token %}
+    <a class="btn btn--neutro" href="{% url 'lista' %}">Cancelar</a>
+    <button class="btn btn--perigo" type="submit">Sim, excluir</button>
+  </form>
+</section>
+{% endblock %}

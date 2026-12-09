@@ -1,0 +1,47 @@
+# ===== Segredos e ambiente local (NUNCA enviar ao GitHub) =====
+.env
+.env.*
+!.env.example
+
+# ===== Ambientes virtuais =====
+venv/
+.venv/
+env/
+ENV/
+
+# ===== Banco de dados local =====
+db.sqlite3
+db.sqlite3-journal
+*.sqlite3
+
+# ===== Django =====
+staticfiles/
+media/
+local_settings.py
+*.log
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# ===== Testes e cobertura =====
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+.cache
+
+# ===== Editores e sistema =====
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

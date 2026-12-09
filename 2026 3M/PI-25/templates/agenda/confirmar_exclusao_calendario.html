@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Excluir calendário | PLANIF{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/agenda.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="comp comp--form">
+
+    <h1>Excluir calendário</h1>
+
+    <p>
+        Você tem certeza de que deseja excluir o calendário
+        <strong>{{ calendario.nome }}</strong>?
+    </p>
+
+    <div class="msg msg--aviso">
+        <strong>Atenção:</strong> esta ação não poderá ser desfeita.
+        Os compromissos associados também serão excluídos.
+    </div>
+
+    <ul>
+        <li>
+            Eventos: {{ quantidade_eventos }}
+        </li>
+        <li>
+            Tarefas: {{ quantidade_tarefas }}
+        </li>
+    </ul>
+
+    <form method="post" class="formulario__acoes">
+        {% csrf_token %}
+
+        <a class="btn btn--neutro" href="{% url 'inicio' %}">
+            Cancelar
+        </a>
+
+        <button class="btn btn--perigo" type="submit">
+            Sim, excluir calendário
+        </button>
+    </form>
+
+</section>
+{% endblock %}

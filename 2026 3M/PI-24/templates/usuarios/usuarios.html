@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ARCH - Autorizados{% endblock %}
+{% block page_title %}Autorizados{% endblock %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/usuarios.css' %}">{% endblock %}
+
+{% block content %}
+<section class="content-toolbar">
+    <div class="action-buttons" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+        {% if perm.gerenciar_usuarios %}
+        <a href="{% url 'usuario_novo' %}" class="btn-download"><i class="fa-solid fa-user-plus"></i> Cadastrar usuário</a>
+        <form method="GET" action="{% url 'historico_exportar' %}" class="filtros-form">
+            <select name="periodo" class="filtro-select" title="Período dos logs">
+                <option value="1">Último dia</option>
+                <option value="7">Últimos 7 dias</option>
+                <option value="15">Últimos 15 dias</option>
+                <option value="30">Últimos 30 dias</option>
+                <option value="180">Últimos 6 meses</option>
+                <option value="365">Último ano</option>
+                <option value="todos" selected>Todo o período</option>
+            </select>
+            <button type="submit" class="btn-secondary"><i class="fa-solid fa-file-excel"></i> Baixar logs</button>
+        </form>
+        {% endif %}
+    </div>
+</section>
+
+<section class="table-card">
+    <table class="arch-table">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Login</th>
+                <th>Matrícula</th>
+                <th>Tipo</th>
+                <th>Situação</th>
+                {% if perm.gerenciar_usuarios %}<th>Ações</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for u, tipo in linhas %}
+            <tr>
+                <td>{{ u.first_name|default:u.username }}</td>
+                <td>{{ u.username }}</td>
+                <td>{{ u.perfil.matricula|default:"—" }}</td>
+                <td>{{ tipo }}</td>
+                <td>
+                    {% if u.is_active %}<span class="status-tag status-in-stock">Ativo</span>
+                    {% else %}<span class="status-tag status-out">Inativo</span>{% endif %}
+                </td>
+                {% if perm.gerenciar_usuarios %}
+                <td class="row-actions">
+                    <a href="{% url 'usuario_historico_exportar' u.pk %}" title="Baixar histórico (Excel)"><i class="fa-solid fa-file-excel"></i></a>
+                    <a href="{% url 'usuario_editar' u.pk %}" title="Editar"><i class="fa-solid fa-pen"></i></a>
+                    {% if u != user %}
+                    <a href="{% url 'usuario_excluir' u.pk %}" title="Excluir" class="danger"><i class="fa-solid fa-trash"></i></a>
+                    {% endif %}
+                </td>
+                {% endif %}
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" style="text-align: center;">Nenhum usuário cadastrado.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

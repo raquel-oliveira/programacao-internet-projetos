@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap align-items-center pt-3 pb-2 mb-3 border-bottom gap-2">
+    <h1 class="h2 mb-0">Movimentações</h1>
+    <a href="{% url 'registrar_movimentacao' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Nova Movimentação
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle text-nowrap">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Data/Hora</th>
+                        <th>Material</th>
+                        <th>Tipo</th>
+                        <th>Quantidade</th>
+                        <th>Usuário</th>
+                        <th>Observação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mov in movimentacoes %}
+                    <tr>
+                        <td>{{ mov.id }}</td>
+                        <td>{{ mov.data_movimentacao|date:"d/m/Y H:i" }}</td>
+                        <td class="fw-medium">{{ mov.material.nome }}</td>
+                        <td>
+                            {% if mov.tipo == 'E' %}
+                                <span class="badge bg-success">Entrada</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Saída</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ mov.quantidade }}</td>
+                        <td>{{ mov.usuario.username }}</td>
+                        <td class="text-muted">{{ mov.observacao|default:"-" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-muted">Nenhuma movimentação registrada.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

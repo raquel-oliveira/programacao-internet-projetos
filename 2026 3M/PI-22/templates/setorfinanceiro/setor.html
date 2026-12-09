@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="csrf-token" content="{{ csrf_token }}">
+
+<script src="{% static 'js/common.js' %}"></script>
+
+    <title>
+        {% block title %}
+            Meu Bolso
+        {% endblock %}
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+
+            <div class="mark">Meu Bolso</div>
+
+            <div class="mark-sub">Controle mensal</div>
+
+            <nav>
+                <a href="{% url 'resumo' %}"
+                   class="{% block menu_resumo %}{% endblock %}">
+                    Resumo
+                </a>
+            
+                <a href="{% url 'gastos' %}"
+                   class="{% block menu_gastos %}{% endblock %}">
+                    Gastos
+                </a>
+            
+                <a href="{% url 'categorias' %}"
+                   class="{% block menu_categorias %}{% endblock %}">
+                    Categorias
+                </a>
+            
+                <a href="{% url 'relatorios' %}"
+                   class="{% block menu_relatorios %}{% endblock %}">
+                    Relatórios
+                </a>
+            
+                <a href="{% url 'receitas' %}"
+                   class="{% block menu_receitas %}{% endblock %}">
+                    Receitas
+                </a>
+                
+            </nav>
+
+            <div class="user-box">
+                <span class="email">{{ user.email }}</span>
+
+               <a href="{% url 'logout' %}" class="btn btn-danger btn-sm">
+    Sair
+</a>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</body>
+</html>

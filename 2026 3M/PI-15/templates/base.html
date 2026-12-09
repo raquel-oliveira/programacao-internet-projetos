@@ -1,0 +1,54 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Tarefinhas IF{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/global.css' %}?v=3">
+</head>
+
+<body>
+
+    <header>
+        
+<nav>
+    <span class="logo">Tarefinhas IF</span>
+
+    {% if user.is_authenticated %}
+
+    <div class="menu">
+        <a href="{% url 'lista_tarefas' %}">Tarefas</a>
+        <a href="{% url 'lista_clientes' %}">Clientes</a>
+        <a href="{% url 'lista_categorias' %}">Categorias</a>
+
+        <span>Olá, {{ user.username }}</span>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn-sair">Sair</button>
+        </form>
+    </div>
+
+    {% endif %}
+</nav>
+
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>Gerenciamento de Tarefas e Clientes - IFRN</p>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

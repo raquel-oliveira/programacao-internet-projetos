@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Categorias | Meu Saldo{% endblock %}
+{% block heading %}Suas categorias{% endblock %}
+{% block content %}
+<div class="grid-2">
+  <section class="panel">
+    <h2>Criar categoria</h2>
+    <p class="muted">Use uma categoria própria para organizar receitas ou despesas.</p>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="field-error">{{ field.errors }}</div>{% endif %}</div>{% endfor %}
+      <button class="btn primary">Criar categoria</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Categorias próprias</h2>
+    {% for categoria in categorias %}
+      <div class="transaction">
+        <div class="t-info"><strong>{{ categoria.icone }} {{ categoria.nome }}</strong><small>{{ categoria.get_tipo_display }}{% if categoria.pk in categorias_em_uso %} · usada em movimentações{% endif %}</small></div>
+        <a class="btn tiny secondary" href="{% url 'editar_categoria_financeira' categoria.pk %}">Editar</a>
+        {% if categoria.pk not in categorias_em_uso %}<form method="post" action="{% url 'excluir_categoria_financeira' categoria.pk %}" onsubmit="return confirm('Excluir esta categoria?')">{% csrf_token %}<button class="btn tiny secondary">Excluir</button></form>{% endif %}
+      </div>
+    {% empty %}<div class="empty"><div>🏷️</div><b>Ainda não há categorias próprias</b><p>As categorias padrão continuam disponíveis nas movimentações.</p></div>{% endfor %}
+  </section>
+</div>
+<section class="panel"><h2>Categorias padrão</h2><p class="muted">As categorias padrão não podem ser alteradas e ficam disponíveis para todas as contas.</p><div class="grid-2">{% for categoria in padrao %}<div class="transaction"><div class="t-info"><strong>{{ categoria.icone }} {{ categoria.nome }}</strong><small>{{ categoria.get_tipo_display }}</small></div></div>{% endfor %}</div></section>
+{% endblock %}

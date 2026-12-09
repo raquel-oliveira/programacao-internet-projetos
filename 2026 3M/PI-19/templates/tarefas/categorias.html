@@ -1,0 +1,74 @@
+{% extends 'tarefas/base_tarefas.html' %}
+
+{% block title %}Categorias - Gerenciador de Tarefas{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+
+    <div class="col-lg-7">
+        <h4 class="mb-3"><i class="bi bi-tags text-primary"></i> Categorias</h4>
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Nome</th>
+                            <th>Descricao</th>
+                            <th>Tarefas</th>
+                            <th width="70" class="text-center">Acoes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for categoria in categorias %}
+                        <tr>
+                            <td><span class="badge bg-secondary">{{ categoria.nome }}</span></td>
+                            <td class="text-muted small">{{ categoria.descricao|default:"-" }}</td>
+                            <td>{{ categoria.tarefas.count }}</td>
+                            <td class="text-center">
+                                <form method="POST" action="{% url 'excluir_categoria' categoria.pk %}"
+                                      onsubmit="return confirm('Excluir a categoria {{ categoria.nome|escapejs }}?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-outline-danger btn-sm" title="Excluir">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center text-muted py-4">Nenhuma categoria cadastrada.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-plus-circle"></i> Nova categoria</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.nome.id_for_label }}" class="form-label fw-semibold">Nome</label>
+                        {{ form.nome }}
+                        {% for error in form.nome.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.descricao.id_for_label }}" class="form-label fw-semibold">Descricao</label>
+                        {{ form.descricao }}
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

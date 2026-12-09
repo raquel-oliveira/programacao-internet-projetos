@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Confirmar vínculo | Meu Saldo{% endblock %}
+{% block heading %}Confirme o vínculo{% endblock %}
+{% block content %}
+<section class="panel" style="max-width:680px">
+  <h2>Convite de responsável</h2>
+  <p>Você está conectado como <b>{{ request.user.email }}</b>. O convite é para acompanhar a conta de <b>{{ vinculo.jovem.first_name|default:vinculo.jovem.username }}</b>.</p>
+  <p class="muted">Ao confirmar, você poderá ver o saldo e as movimentações recentes dessa conta.</p>
+  <form method="post">{% csrf_token %}<button class="btn primary">Confirmar vínculo</button> <a class="btn secondary" href="{% url 'parental' %}">Voltar</a></form>
+</section>
+{% endblock %}

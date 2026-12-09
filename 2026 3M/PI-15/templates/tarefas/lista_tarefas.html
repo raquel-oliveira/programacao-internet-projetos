@@ -1,0 +1,91 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Lista de Tarefas
+{% endblock %}
+
+{% block content %}
+
+<h1>Gerenciamento de Tarefas</h1>
+<p>Consulte as tarefas cadastradas no sistema.</p>
+
+<a href="{% url 'nova_tarefa' %}">+ Nova tarefa</a>
+<a href="{% url 'lista_clientes' %}">Gerenciar clientes</a>
+<a href="{% url 'lista_categorias' %}">Gerenciar categorias</a>
+
+<form method="get" class="filtros">
+
+    <input type="text" name="pesquisa"
+           placeholder="Pesquisar tarefa..."
+           value="{{ pesquisa }}">
+
+    <select name="prioridade">
+        <option value="">Todas as prioridades</option>
+        <option value="B" {% if prioridade == 'B' %}selected{% endif %}>Baixa</option>
+        <option value="M" {% if prioridade == 'M' %}selected{% endif %}>Média</option>
+        <option value="A" {% if prioridade == 'A' %}selected{% endif %}>Alta</option>
+    </select>
+
+    <select name="status">
+        <option value="">Todos os status</option>
+        <option value="P" {% if status == 'P' %}selected{% endif %}>Pendente</option>
+        <option value="E" {% if status == 'E' %}selected{% endif %}>Em andamento</option>
+        <option value="C" {% if status == 'C' %}selected{% endif %}>Concluída</option>
+    </select>
+
+    <select name="categoria">
+        <option value="">Todas as categorias</option>
+
+        {% for cat in categorias %}
+        <option value="{{ cat.id }}"
+            {% if categoria_selecionada == cat.id|stringformat:"s" %}selected{% endif %}>
+            {{ cat.nome }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+    <button type="submit">Filtrar</button>
+
+    <a href="{% url 'lista_tarefas' %}">Limpar filtros</a>
+
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Categoria</th>
+            <th>Cliente</th>
+            <th>Prioridade</th>
+            <th>Status</th>
+            <th>Prazo</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for tarefa in tarefas %}
+        <tr>
+            <td>{{ tarefa.titulo }}</td>
+            <td>{{ tarefa.categoria }}</td>
+            <td>{{ tarefa.cliente|default:"Sem cliente" }}</td>
+            <td>{{ tarefa.get_prioridade_display }}</td>
+            <td>{{ tarefa.get_status_display }}</td>
+            <td>{{ tarefa.prazo|date:"d/m/Y H:i"|default:"Sem prazo" }}</td>
+            <td>
+                <a href="{% url 'editar_tarefa' tarefa.id %}">Editar</a>
+                <a href="{% url 'excluir_tarefa' tarefa.id %}">Excluir</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">Nenhuma tarefa cadastrada.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

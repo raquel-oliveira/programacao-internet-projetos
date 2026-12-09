@@ -1,0 +1,692 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Minha Biblioteca{% endblock %}
+
+{% block content %}
+
+<style>
+    .biblioteca-banner {
+        background: linear-gradient(120deg, #173b35, #286b58);
+        color: white;
+        padding: 45px 35px;
+        border-radius: 15px;
+        margin-bottom: 35px;
+    }
+
+    .livro-card {
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+        height: 100%;
+        cursor: pointer;
+    }
+
+    .livro-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,.12) !important;
+    }
+
+    .capa-livro {
+        height: 190px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .romance {
+        background: linear-gradient(135deg, #9d4566, #e58b9e);
+    }
+
+    .misterio {
+        background: linear-gradient(135deg, #252d48, #66749c);
+    }
+
+    .fantasia {
+        background: linear-gradient(135deg, #49316d, #a27bc9);
+    }
+
+    .tecnologia {
+        background: linear-gradient(135deg, #185b70, #55a9b9);
+    }
+
+    .titulo-genero {
+        margin-top: 35px;
+        margin-bottom: 18px;
+        font-weight: 700;
+        color: #263b34;
+    }
+
+    .livro-autor {
+        color: #777;
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    .btn-favoritar {
+        border: none;
+        background: transparent;
+        padding: 3px;
+        cursor: pointer;
+        color: #222;
+        flex-shrink: 0;
+        border-radius: 8px;
+        transition: 0.2s;
+        position: relative;
+        z-index: 2;
+    }
+
+    .btn-favoritar svg {
+        width: 38px;
+        height: 32px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .btn-favoritar:hover {
+        color: #198754;
+        transform: scale(1.08);
+    }
+
+    .btn-favoritar.favoritado {
+        color: #198754;
+        background: #e8f5ee;
+    }
+
+    .btn-favoritar .marcador {
+        fill: transparent;
+        transition: fill 0.2s;
+    }
+
+    .btn-favoritar.favoritado .marcador {
+        fill: #bce4ce;
+    }
+
+    .titulo-livro {
+        margin-bottom: 0;
+        flex-grow: 1;
+    }
+
+    .btn-marcar-lido {
+        width: 100%;
+        margin-top: 10px;
+        font-size: 13px;
+    }
+
+    .btn-marcar-lido.lido {
+        background-color: #198754;
+        color: white;
+    }
+
+    .livro-card .card-body {
+        background-color: white;
+    }
+
+    .ver-detalhes {
+        color: #286b58;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 8px;
+    }
+</style>
+
+<div class="container py-4">
+
+    <!-- BANNER PRINCIPAL -->
+
+    <section class="biblioteca-banner">
+
+        <h1>Bem-vindo à sua biblioteca!</h1>
+
+        <p>
+            Explore novos conhecimentos, descubra histórias
+            e encontre sua próxima leitura.
+        </p>
+
+        <p class="mb-0">
+            Matrícula: <strong>{{ matricula }}</strong>
+        </p>
+
+    </section>
+
+
+    <!-- PESQUISA -->
+
+    <div class="mb-4">
+
+        <input
+            type="text"
+            id="pesquisaLivro"
+            class="form-control form-control-lg"
+            placeholder="Pesquisar livros ou autores..."
+        >
+
+    </div>
+
+
+    <!-- GÊNERO: ROMANCE -->
+
+    <section>
+
+        <h3 class="titulo-genero">Romance</h3>
+
+        <div class="row g-4">
+
+            <!-- ORGULHO E PRECONCEITO -->
+
+            <div class="col-6 col-md-3">
+
+                <div class="card livro-card shadow-sm"
+                     data-id="orgulho-preconceito">
+
+                    <div class="capa-livro romance">
+                        Orgulho e Preconceito
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+
+                            <h6 class="titulo-livro">
+                                Orgulho e Preconceito
+                            </h6>
+
+                            <button
+                                type="button"
+                                class="btn-favoritar"
+                                data-id="orgulho-preconceito"
+                                data-titulo="Orgulho e Preconceito"
+                                data-autor="Jane Austen"
+                                data-genero="Romance"
+                                aria-label="Adicionar aos favoritos"
+                                aria-pressed="false"
+                                title="Adicionar aos favoritos"
+                            >
+                                <svg viewBox="0 0 64 48">
+                                    <path d="M32 9 C22 3 11 4 4 8 V40 C13 36 23 36 32 42 C41 36 51 36 60 40 V8 C53 4 42 3 32 9 Z"/>
+                                    <path d="M32 9 V42"/>
+                                    <path d="M11 11 V34 C18 31 25 32 32 36"/>
+                                    <path d="M53 11 V34 C46 31 39 32 32 36"/>
+                                    <path class="marcador" d="M43 6 V22 L48 17 L53 22 V8 Z"/>
+                                    <path d="M43 6 V22 L48 17 L53 22 V8"/>
+                                </svg>
+                            </button>
+
+                        </div>
+
+                        <p class="livro-autor">Jane Austen</p>
+
+                        <p class="ver-detalhes">Clique para ver detalhes</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- A CULPA É DAS ESTRELAS -->
+
+            <div class="col-6 col-md-3">
+
+                <div class="card livro-card shadow-sm"
+                     data-id="culpa-estrelas">
+
+                    <div class="capa-livro romance">
+                        A Culpa é das Estrelas
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+
+                            <h6 class="titulo-livro">
+                                A Culpa é das Estrelas
+                            </h6>
+
+                            <button
+                                type="button"
+                                class="btn-favoritar"
+                                data-id="culpa-estrelas"
+                                data-titulo="A Culpa é das Estrelas"
+                                data-autor="John Green"
+                                data-genero="Romance"
+                                aria-label="Adicionar aos favoritos"
+                                aria-pressed="false"
+                                title="Adicionar aos favoritos"
+                            >
+                                <svg viewBox="0 0 64 48">
+                                    <path d="M32 9 C22 3 11 4 4 8 V40 C13 36 23 36 32 42 C41 36 51 36 60 40 V8 C53 4 42 3 32 9 Z"/>
+                                    <path d="M32 9 V42"/>
+                                    <path d="M11 11 V34 C18 31 25 32 32 36"/>
+                                    <path d="M53 11 V34 C46 31 39 32 32 36"/>
+                                    <path class="marcador" d="M43 6 V22 L48 17 L53 22 V8 Z"/>
+                                    <path d="M43 6 V22 L48 17 L53 22 V8"/>
+                                </svg>
+                            </button>
+
+                        </div>
+
+                        <p class="livro-autor">John Green</p>
+
+                        <p class="ver-detalhes">Clique para ver detalhes</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GÊNERO: MISTÉRIO -->
+
+    <section>
+
+        <h3 class="titulo-genero">Mistério e Suspense</h3>
+
+        <div class="row g-4">
+
+            <div class="col-6 col-md-3">
+
+                <div class="card livro-card shadow-sm"
+                     data-id="assassinato-expresso">
+
+                    <div class="capa-livro misterio">
+                        O Assassinato no Expresso do Oriente
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+
+                            <h6 class="titulo-livro">
+                                O Assassinato no Expresso do Oriente
+                            </h6>
+
+                            <button
+                                type="button"
+                                class="btn-favoritar"
+                                data-id="assassinato-expresso"
+                                data-titulo="O Assassinato no Expresso do Oriente"
+                                data-autor="Agatha Christie"
+                                data-genero="Mistério e Suspense"
+                                aria-label="Adicionar aos favoritos"
+                                aria-pressed="false"
+                                title="Adicionar aos favoritos"
+                            >
+                                <svg viewBox="0 0 64 48">
+                                    <path d="M32 9 C22 3 11 4 4 8 V40 C13 36 23 36 32 42 C41 36 51 36 60 40 V8 C53 4 42 3 32 9 Z"/>
+                                    <path d="M32 9 V42"/>
+                                    <path d="M11 11 V34 C18 31 25 32 32 36"/>
+                                    <path d="M53 11 V34 C46 31 39 32 32 36"/>
+                                    <path class="marcador" d="M43 6 V22 L48 17 L53 22 V8 Z"/>
+                                    <path d="M43 6 V22 L48 17 L53 22 V8"/>
+                                </svg>
+                            </button>
+
+                        </div>
+
+                        <p class="livro-autor">Agatha Christie</p>
+
+                        <p class="ver-detalhes">Clique para ver detalhes</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GÊNERO: FANTASIA -->
+
+    <section>
+
+        <h3 class="titulo-genero">Fantasia</h3>
+
+        <div class="row g-4">
+
+            <div class="col-6 col-md-3">
+
+                <div class="card livro-card shadow-sm"
+                     data-id="harry-potter">
+
+                    <div class="capa-livro fantasia">
+                        Harry Potter
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+
+                            <h6 class="titulo-livro">
+                                Harry Potter
+                            </h6>
+
+                            <button
+                                type="button"
+                                class="btn-favoritar"
+                                data-id="harry-potter"
+                                data-titulo="Harry Potter"
+                                data-autor="J. K. Rowling"
+                                data-genero="Fantasia"
+                                aria-label="Adicionar aos favoritos"
+                                aria-pressed="false"
+                                title="Adicionar aos favoritos"
+                            >
+                                <svg viewBox="0 0 64 48">
+                                    <path d="M32 9 C22 3 11 4 4 8 V40 C13 36 23 36 32 42 C41 36 51 36 60 40 V8 C53 4 42 3 32 9 Z"/>
+                                    <path d="M32 9 V42"/>
+                                    <path d="M11 11 V34 C18 31 25 32 32 36"/>
+                                    <path d="M53 11 V34 C46 31 39 32 32 36"/>
+                                    <path class="marcador" d="M43 6 V22 L48 17 L53 22 V8 Z"/>
+                                    <path d="M43 6 V22 L48 17 L53 22 V8"/>
+                                </svg>
+                            </button>
+
+                        </div>
+
+                        <p class="livro-autor">J. K. Rowling</p>
+
+                        <p class="ver-detalhes">Clique para ver detalhes</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GÊNERO: TECNOLOGIA -->
+
+    <section>
+
+        <h3 class="titulo-genero">Tecnologia e Conhecimento</h3>
+
+        <div class="row g-4">
+
+            <div class="col-6 col-md-3">
+
+                <div class="card livro-card shadow-sm"
+                     data-id="codigo-limpo">
+
+                    <div class="capa-livro tecnologia">
+                        Código Limpo
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+
+                            <h6 class="titulo-livro">
+                                Código Limpo
+                            </h6>
+
+                            <button
+                                type="button"
+                                class="btn-favoritar"
+                                data-id="codigo-limpo"
+                                data-titulo="Código Limpo"
+                                data-autor="Robert C. Martin"
+                                data-genero="Tecnologia e Conhecimento"
+                                aria-label="Adicionar aos favoritos"
+                                aria-pressed="false"
+                                title="Adicionar aos favoritos"
+                            >
+                                <svg viewBox="0 0 64 48">
+                                    <path d="M32 9 C22 3 11 4 4 8 V40 C13 36 23 36 32 42 C41 36 51 36 60 40 V8 C53 4 42 3 32 9 Z"/>
+                                    <path d="M32 9 V42"/>
+                                    <path d="M11 11 V34 C18 31 25 32 32 36"/>
+                                    <path d="M53 11 V34 C46 31 39 32 32 36"/>
+                                    <path class="marcador" d="M43 6 V22 L48 17 L53 22 V8 Z"/>
+                                    <path d="M43 6 V22 L48 17 L53 22 V8"/>
+                                </svg>
+                            </button>
+
+                        </div>
+
+                        <p class="livro-autor">Robert C. Martin</p>
+
+                        <p class="ver-detalhes">Clique para ver detalhes</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- PESQUISA, FAVORITOS E DETALHES -->
+
+<script>
+
+    // MATRÍCULA ATUAL
+
+    const matriculaAtual = "{{ matricula|escapejs }}";
+
+    const chaveFavoritos = "biblioteca_favoritos_" + matriculaAtual;
+
+
+    // SINOPSES DOS LIVROS
+
+    const informacoesLivros = {
+
+        "orgulho-preconceito": {
+            sinopse: "Elizabeth Bennet e Fitzwilliam Darcy precisam superar o orgulho, os preconceitos e as primeiras impressões para descobrir seus verdadeiros sentimentos. Jane Austen constrói uma história sobre amor, família, sociedade e escolhas.",
+            ano: 1813,
+            isbn: "",
+            capa: ""
+        },
+
+        "culpa-estrelas": {
+            sinopse: "Hazel Grace e Augustus Waters se conhecem em um grupo de apoio para adolescentes com câncer. A partir desse encontro, desenvolvem uma relação que transforma suas vidas e os leva a refletir sobre amor, perdas, esperança e a importância de aproveitar cada momento.",
+            ano: 2012,
+            isbn: "",
+            capa: ""
+        },
+
+        "assassinato-expresso": {
+            sinopse: "Durante uma viagem no luxuoso Expresso do Oriente, um passageiro é encontrado morto. Com o trem parado devido à neve, Hercule Poirot precisa investigar os passageiros e desvendar um mistério em que todos parecem ter algo a esconder.",
+            ano: 1934,
+            isbn: "",
+            capa: ""
+        },
+
+        "harry-potter": {
+            sinopse: "Harry Potter é um garoto que descobre, no seu aniversário de onze anos, que é um bruxo. Ao ingressar em Hogwarts, uma escola de magia, ele passa a conhecer um mundo extraordinário, fazer amizades e descobrir os segredos de seu passado.",
+            ano: 1997,
+            isbn: "",
+            capa: ""
+        },
+
+        "codigo-limpo": {
+            sinopse: "Código Limpo apresenta princípios e práticas para escrever códigos mais organizados, compreensíveis e fáceis de manter. Robert C. Martin aborda a importância da clareza, da responsabilidade e da qualidade no desenvolvimento de software.",
+            ano: 2008,
+            isbn: "",
+            capa: ""
+        }
+
+    };
+
+
+    // CARREGAR FAVORITOS
+
+    function carregarFavoritos() {
+        try {
+            return JSON.parse(localStorage.getItem(chaveFavoritos)) || [];
+        } catch (erro) {
+            return [];
+        }
+    }
+
+
+    // ATUALIZAR BOTÃO FAVORITO
+
+    function atualizarBotao(botao) {
+
+        const favoritos = carregarFavoritos();
+
+        const estaFavoritado = favoritos.some(
+            livro => String(livro.id) === String(botao.dataset.id)
+        );
+
+        botao.classList.toggle('favoritado', estaFavoritado);
+
+        botao.setAttribute('aria-pressed', estaFavoritado);
+
+        botao.setAttribute(
+            'aria-label',
+            estaFavoritado
+                ? 'Remover dos favoritos'
+                : 'Adicionar aos favoritos'
+        );
+
+        botao.title = estaFavoritado
+            ? 'Remover dos favoritos'
+            : 'Adicionar aos favoritos';
+
+    }
+
+
+    // BOTÕES DE FAVORITAR
+
+    document.querySelectorAll('.btn-favoritar').forEach(botao => {
+
+        atualizarBotao(botao);
+
+        botao.addEventListener('click', function(event) {
+
+            // Impede que o botão abra a página de detalhes
+            event.stopPropagation();
+
+            let favoritos = carregarFavoritos();
+
+            const id = this.dataset.id;
+
+            const indice = favoritos.findIndex(
+                livro => String(livro.id) === String(id)
+            );
+
+            if (indice >= 0) {
+
+                favoritos.splice(indice, 1);
+
+            } else {
+
+                favoritos.push({
+                    id: this.dataset.id,
+                    titulo: this.dataset.titulo,
+                    autor: this.dataset.autor,
+                    genero: this.dataset.genero
+                });
+
+            }
+
+            localStorage.setItem(
+                chaveFavoritos,
+                JSON.stringify(favoritos)
+            );
+
+            atualizarBotao(this);
+
+        });
+
+    });
+
+
+    // ABRIR DETALHES
+
+    document.querySelectorAll('.livro-card').forEach(card => {
+
+        card.addEventListener('click', function() {
+
+            const botao = this.querySelector('.btn-favoritar');
+
+            const id = botao.dataset.id;
+
+            const extras = informacoesLivros[id] || {};
+
+            const livro = {
+                id: id,
+                titulo: botao.dataset.titulo,
+                autor: botao.dataset.autor,
+                genero: botao.dataset.genero,
+                sinopse: extras.sinopse || "Sinopse não disponível.",
+                ano: extras.ano || "Não informado",
+                isbn: extras.isbn || "",
+                capa: extras.capa || "",
+                disponivel: true
+            };
+
+            sessionStorage.setItem(
+                "livroSelecionado",
+                JSON.stringify(livro)
+            );
+
+            window.location.href = "{% url 'livro_detalhes' %}";
+
+        });
+
+        // ACESSIBILIDADE PELO TECLADO
+
+        card.setAttribute('tabindex', '0');
+
+        card.addEventListener('keydown', function(event) {
+
+            if (event.key === 'Enter') {
+                this.click();
+            }
+
+        });
+
+    });
+
+
+    // PESQUISA
+
+    const pesquisa = document.getElementById('pesquisaLivro');
+
+    pesquisa.addEventListener('input', function() {
+
+        const termo = this.value.toLowerCase();
+
+        document.querySelectorAll('.livro-card').forEach(card => {
+
+            const conteudo = card.textContent.toLowerCase();
+
+            card.closest('.col-6').style.display =
+                conteudo.includes(termo) ? '' : 'none';
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}

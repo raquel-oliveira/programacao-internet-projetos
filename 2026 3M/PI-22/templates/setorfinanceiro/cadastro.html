@@ -1,0 +1,213 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Criar conta — Meu Bolso</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .campo-senha {
+            position: relative;
+        }
+
+        .campo-senha input {
+            width: 100%;
+            padding-right: 44px;
+            box-sizing: border-box;
+        }
+
+        .toggle-senha {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: inherit;
+            opacity: 0.6;
+            padding: 4px;
+            display: flex;
+        }
+
+        .toggle-senha:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-brand">
+            <span class="mark">Meu Bolso</span>
+        </div>
+
+        <h1>Criar conta</h1>
+
+        <p class="subtitle">
+            Leva menos de um minuto.
+        </p>
+
+        <!-- Formulário com POST e token de segurança -->
+        <form method="POST" action="{% url 'cadastro' %}">
+            {% csrf_token %}
+
+            <!-- Exibe mensagens de erro (ex: senhas não coincidem ou usuário existente) -->
+            {% if erro %}
+                <div style="color: #e53e3e; background-color: #fff5f5; padding: 10px; border-radius: 6px; margin-bottom: 15px; font-size: 14px; text-align: center;">
+                    {{ erro }}
+                </div>
+            {% endif %}
+
+            <div class="field">
+                <label for="usuario">Nome de Usuário</label>
+
+                <input
+                    type="text"
+                    id="usuario"
+                    name="usuario"
+                    placeholder="Seu nome de usuário"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="email">E-mail</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="voce@email.com"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="senha">Senha</label>
+
+                <div class="campo-senha">
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="••••••••"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-senha"
+                        onclick="mostrarSenha('senha', this)"
+                        aria-label="Mostrar senha"
+                        title="Mostrar senha"
+                    >
+                        <svg class="olho-aberto" viewBox="0 0 24 24" width="20" height="20"
+                             fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg class="olho-fechado" viewBox="0 0 24 24" width="20" height="20"
+                             fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" hidden>
+                            <path d="M17.94 17.94A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.4 18.4 0 0 1 5.06-5.94"/>
+                            <path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                            <line x1="1" y1="1" x2="23" y2="23"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="confirmar_senha">Confirmar Senha</label>
+
+                <div class="campo-senha">
+                    <input
+                        type="password"
+                        id="confirmar_senha"
+                        name="confirmar_senha"
+                        placeholder="••••••••"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-senha"
+                        onclick="mostrarSenha('confirmar_senha', this)"
+                        aria-label="Mostrar senha"
+                        title="Mostrar senha"
+                    >
+                        <svg class="olho-aberto" viewBox="0 0 24 24" width="20" height="20"
+                             fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg class="olho-fechado" viewBox="0 0 24 24" width="20" height="20"
+                             fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" hidden>
+                            <path d="M17.94 17.94A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.4 18.4 0 0 1 5.06-5.94"/>
+                            <path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                            <line x1="1" y1="1" x2="23" y2="23"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Botão do tipo submit para disparar a requisição POST -->
+            <button
+                type="submit"
+                class="btn btn-primary"
+                style="width: 100%; cursor: pointer; margin-top: 20px;"
+            >
+                Cadastrar
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Já tem conta?
+
+            <a href="{% url 'login' %}">
+                Entrar
+            </a>
+        </p>
+
+       
+
+    </div>
+
+    <!-- Script JavaScript para alterar a visibilidade de cada senha -->
+  <script>
+        function mostrarSenha(idCampo, botao) {
+            const campo = document.getElementById(idCampo);
+            const aberto = botao.querySelector(".olho-aberto");
+            const fechado = botao.querySelector(".olho-fechado");
+            const mostrar = campo.type === "password";
+
+            campo.type = mostrar ? "text" : "password";
+
+            aberto.style.display = mostrar ? "none" : "block";
+            fechado.style.display = mostrar ? "block" : "none";
+
+            const texto = mostrar ? "Ocultar senha" : "Mostrar senha";
+            botao.setAttribute("aria-label", texto);
+            botao.title = texto;
+        }
+    </script>
+</body>
+</html>

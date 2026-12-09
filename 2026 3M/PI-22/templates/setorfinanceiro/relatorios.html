@@ -1,0 +1,77 @@
+{% extends "setorfinanceiro/setor.html" %}
+{% load static %}
+
+{% block title %}
+    Relatórios — Meu Bolso
+{% endblock %}
+
+{% block menu_relatorios %}
+    active
+{% endblock %}
+
+{% block content %}
+
+    <header class="page-head">
+        <div>
+            <h1>Relatórios</h1>
+            <p>Distribuição das receitas e despesas por categoria e período.</p>
+        </div>
+
+        <div>
+            <button type="button" id="btn-exportar-pdf" class="btn btn-ghost btn-sm">
+                Exportar PDF
+            </button>
+
+            <button type="button" id="btn-exportar-csv" class="btn btn-ghost btn-sm">
+                Exportar CSV
+            </button>
+        </div>
+    </header>
+
+    <!-- Despesas por categoria -->
+    <div class="card" style="margin-bottom:24px">
+        <h2 class="section-title">Despesas por categoria</h2>
+
+        <div class="pie-wrap">
+            <div class="pie" id="grafico-pizza"></div>
+
+            <ul class="legend" id="legenda-categorias">
+                <li>Carregando despesas...</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Receitas por categoria -->
+    <div class="card" style="margin-bottom:24px">
+        <h2 class="section-title">Receitas por categoria</h2>
+
+        <div class="pie-wrap">
+            <div class="pie" id="grafico-pizza-receitas"></div>
+
+            <ul class="legend" id="legenda-receitas">
+                <li>Carregando receitas...</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Despesas por mês -->
+    <div class="card" style="margin-bottom:24px">
+        <h2 class="section-title">Total de despesas por mês</h2>
+
+        <div class="bar-chart" id="grafico-meses">
+            <p class="empty-state">Carregando dados...</p>
+        </div>
+    </div>
+
+    <!-- Receitas por mês -->
+    <div class="card">
+        <h2 class="section-title">Total de receitas por mês</h2>
+
+        <div class="bar-chart" id="grafico-meses-receitas">
+            <p class="empty-state">Carregando dados...</p>
+        </div>
+    </div>
+
+    <script src="{% static 'js/relatorios.js' %}"></script>
+
+{% endblock %}

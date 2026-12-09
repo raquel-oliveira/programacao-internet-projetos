@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Entrar · FDCA{% endblock %}
+
+{# Esta página não tem a barra de cima, então esvaziamos o bloco "topbar" do base #}
+{% block topbar %}{% endblock %}
+
+{% block content %}
+<main class="login">
+  <div class="login__box">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    </div>
+    <h1>FDCA</h1>
+    <p class="muted" style="margin:0">Fila Digital do Centro de Aprendizagem</p>
+
+    <form class="card login__card" method="post">
+      {% csrf_token %}
+
+      {# "erro" é uma variável que a view envia quando o login falha. Se não vier, a caixa não aparece #}
+      {% if erro %}<div class="alert">{{ erro }}</div>{% endif %}
+
+      <div class="field">
+        <label for="matricula">Matrícula</label>
+        <input class="input" id="matricula" name="matricula" type="text" placeholder="Digite sua matrícula" required autofocus>
+      </div>
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input class="input" id="senha" name="senha" type="password" placeholder="••••••••" required>
+      </div>
+      <button class="btn btn--primary btn--block" type="submit">Entrar</button>
+      <p class="login__hint" style="text-align:center; margin-bottom:0;">
+        <a href="{% url 'senha_redefinir' %}">Esqueceu a senha?</a>
+      </p>
+    </form>
+
+    <p class="login__hint">Não tem conta? <a href="{% url 'cadastro' %}">Cadastre-se</a></p>
+    <p class="login__hint">IFRN - São Gonçalo do Amarante</p>
+  </div>
+</main>
+{% endblock %}

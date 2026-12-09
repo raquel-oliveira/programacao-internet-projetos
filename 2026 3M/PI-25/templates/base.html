@@ -1,0 +1,257 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br" data-tema="{{ tema_usuario }}">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PLANIF{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="{% static 'img/logo_planif_sidebar (1).png' %}" type="image/x-icon" id="icone">
+
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu lateral" aria-controls="sidebar"
+        aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <a class="brand" href="{% url 'inicio' %}" aria-label="PLANIF - página inicial">
+        <svg class="brand__icon" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="9" y="1" width="5" height="9" rx="1.5" fill="#3cb53a" />
+          <rect x="34" y="1" width="5" height="9" rx="1.5" fill="#3cb53a" />
+          <rect x="1" y="5" width="46" height="42" rx="3" fill="#3cb53a" />
+          <rect x="1" y="14" width="46" height="3" fill="#ffffff" />
+          <rect x="6" y="21" width="36" height="20" rx="1.5" fill="none" />
+        </svg>
+        <span class="brand__name">PLANIF</span>
+      </a>
+    </div>
+
+    <form class="busca" role="search" method="get" action="{% url 'lista' %}">
+      <div class="busca__campo">
+        <input class="busca__input" type="search" name="q" value="{{ request.GET.q }}"
+          placeholder="Pesquisar eventos e tarefas" aria-label="Pesquisar eventos e tarefas">
+        <button type="submit" class="busca__enviar" aria-label="Pesquisar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="busca__filtros-area">
+        <button type="button" id="buscaFiltrosBtn" aria-expanded="false" aria-controls="buscaFiltros"
+          class="busca__filtros-btn{% if request.GET.periodo and request.GET.periodo != 'todos' or request.GET.tipo and request.GET.tipo != 'todos' %} busca__filtros-btn--ativo{% endif %}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"></path>
+          </svg>
+          <span>Filtros</span>
+        </button>
+
+        <div class="busca__painel" id="buscaFiltros" hidden>
+          <label for="buscaPeriodo">Período</label>
+          <select id="buscaPeriodo" name="periodo">
+            <option value="todos">Qualquer período</option>
+            <option value="hoje" {% if request.GET.periodo == 'hoje' %} selected{% endif %}>Hoje</option>
+            <option value="semana" {% if request.GET.periodo == 'semana' %} selected{% endif %}>Esta semana</option>
+            <option value="mes" {% if request.GET.periodo == 'mes' %} selected{% endif %}>Este mês</option>
+            <option value="ano" {% if request.GET.periodo == 'ano' %} selected{% endif %}>Este ano</option>
+            <option value="proximos7" {% if request.GET.periodo == 'proximos7' %} selected{% endif %}>Próximos 7 dias
+            </option>
+            <option value="proximos30" {% if request.GET.periodo == 'proximos30' %} selected{% endif %}>Próximos 30 dias
+            </option>
+            <option value="ultima_semana" {% if request.GET.periodo == 'ultima_semana' %} selected{% endif %}>Última
+              semana</option>
+            <option value="ultimo_mes" {% if request.GET.periodo == 'ultimo_mes' %} selected{% endif %}>Último mês
+            </option>
+            <option value="ultimos3" {% if request.GET.periodo == 'ultimos3' %} selected{% endif %}>Últimos 3 meses
+            </option>
+            <option value="ultimo_ano" {% if request.GET.periodo == 'ultimo_ano' %} selected{% endif %}>Último ano
+            </option>
+          </select>
+
+          <label for="buscaTipo">Tipo</label>
+          <select id="buscaTipo" name="tipo">
+            <option value="todos">Eventos e tarefas</option>
+            <option value="evento" {% if request.GET.tipo == 'evento' %} selected{% endif %}>Só eventos</option>
+            <option value="tarefa" {% if request.GET.tipo == 'tarefa' %} selected{% endif %}>Só tarefas</option>
+          </select>
+
+          <a class="busca__limpar" href="{% url 'lista' %}">Limpar filtros</a>
+        </div>
+      </div>
+    </form>
+
+    <div class="topbar__right">
+
+      <a class="notifications" href="{% url 'notificacoes' %}" aria-label="Notificações">
+        <span class="notifications__label">Notificações</span>
+        <svg class="icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
+          <path fill="currentColor"
+            d="M12 2a1.2 1.2 0 0 1 1.2 1.2v.7A7 7 0 0 1 19 10.8V15l2 2.6c.5.7 0 1.4-.8 1.4H3.8c-.8 0-1.3-.7-.8-1.4L5 15v-4.2a7 7 0 0 1 5.8-6.9v-.7A1.2 1.2 0 0 1 12 2Zm0 20a2.6 2.6 0 0 1-2.5-1.9h5A2.6 2.6 0 0 1 12 22Z" />
+        </svg>
+        {% if notificacoes_nao_lidas %}
+        <span class="notifications__badge" id="notificationsBadge">{{ notificacoes_nao_lidas }}</span>
+        {% endif %}
+      </a>
+
+      <div class="profile perfil">
+        {% if request.user.is_authenticated %}
+        <button type="button" class="avatar" id="avatarBtn" aria-label="Abrir perfil" aria-haspopup="true"
+          aria-expanded="false" aria-controls="perfilAba">
+          <img class="avatar__img" id="avatarImg" alt="Foto de perfil de {{ request.user.nome }}" {% if request.user.foto %}src="{{ request.user.foto.url }}" {% else %}hidden{% endif %}>
+          <svg class="icon" id="avatarIcone" viewBox="0 0 24 24" aria-hidden="true" {% if request.user.foto %}hidden{% endif %}>
+            <path fill="currentColor"
+              d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.2a3.4 3.4 0 1 1 0 6.8 3.4 3.4 0 0 1 0-6.8Zm0 13.2a8 8 0 0 1-6.1-2.9c.1-2 4.1-3.1 6.1-3.1s6 1.1 6.1 3.1a8 8 0 0 1-6.1 2.9Z" />
+          </svg>
+        </button>
+
+        <div class="perfil__aba" id="perfilAba" hidden>
+          <button type="button" class="perfil__foto" id="perfilFotoBtn" aria-label="Alterar foto de perfil">
+            <img class="perfil__img" id="perfilImg" alt="Foto de perfil de {{ request.user.nome }}" {% if request.user.foto %}src="{{ request.user.foto.url }}" {% else %}hidden{% endif %}>
+            <svg class="icon" id="perfilIcone" viewBox="0 0 24 24" aria-hidden="true" {% if request.user.foto %}hidden{% endif %}>
+              <path fill="currentColor"
+                d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.2a3.4 3.4 0 1 1 0 6.8 3.4 3.4 0 0 1 0-6.8Zm0 13.2a8 8 0 0 1-6.1-2.9c.1-2 4.1-3.1 6.1-3.1s6 1.1 6.1 3.1a8 8 0 0 1-6.1 2.9Z" />
+            </svg>
+            <span class="perfil__foto-troca">Alterar foto</span>
+          </button>
+
+          <p class="perfil__nome">{{ request.user.nome }}</p>
+          <p class="perfil__tipo">{{ request.user.get_tipo_display }}</p>
+          <p class="perfil__email">{{ request.user.email }}</p>
+
+          <form method="post" action="{% url 'logout' %}" class="perfil__form">
+            {% csrf_token %}
+            <button type="submit" class="perfil__sair">Sair</button>
+          </form>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ===== MENU LATERAL ===== -->
+    <aside class="sidebar" id="sidebar" aria-label="Menu lateral">
+
+      <section class="sidebar__section" aria-labelledby="titulo-academico">
+        <h2 class="sidebar__title" id="titulo-academico">Acadêmico</h2>
+        <ul class="sidebar__list">
+
+          {% for c in calendarios %}
+          <li class="calendario-linha">
+
+            <a class="calendario-item{% if c.pk == calendario_ativo.pk %} is-ativo{% endif %}" href="{% url 'inicio' %}?cal={{ c.pk }}" {% if c.pk == calendario_ativo.pk %}aria-current="true" {% endif %}>
+              {{ c.nome }}
+            </a>
+
+            <div class="calendario-menu">
+              <button type="button" class="calendario-menu__btn" aria-label="Opções do calendário {{ c.nome }}"
+                aria-haspopup="true" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <circle cx="12" cy="19" r="2"></circle>
+                </svg>
+              </button>
+              <div class="calendario-menu__lista" hidden>
+                <a href="{% url 'editar_calendario' c.pk %}">Editar nome</a>
+                <a href="{% url 'excluir_calendario' c.pk %}" class="calendario-menu__perigo">Excluir</a>
+              </div>
+            </div>
+
+          </li>
+          {% endfor %}
+
+          <li>
+            <a class="sidebar__add" href="{% url 'novo_calendario' %}" id="novoCalendario">+ Novo calendário</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="sidebar__section" aria-labelledby="titulo-tarefas">
+        <h2 class="sidebar__title" id="titulo-tarefas">Tarefas pendentes</h2>
+        <ul class="sidebar__list">
+          {% for t in tarefas_pendentes %}
+          <li>
+            <form method="post" action="{% url 'concluir' t.pk %}">
+              {% csrf_token %}
+              <label class="check check--task">
+                <input type="checkbox" onchange="this.form.submit()">
+                <span class="check__box" aria-hidden="true"></span>
+                <span class="check__text">{{ t.titulo }}</span>
+              </label>
+            </form>
+          </li>
+          {% empty %}
+          <li>Nenhuma tarefa pendente.</li>
+          {% endfor %}
+          <li><a class="sidebar__add" href="{% url 'inicio' %}">Voltar ao calendário</a></li>
+          <li><a class="sidebar__add" href="{% url 'lista' %}">Ver todos os compromissos</a></li>
+        </ul>
+      </section>
+
+
+      <button class="tema-toggle" id="temaToggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false"
+        data-url="{% url 'salvar_tema' %}">
+        <span class="tema-toggle__icone" id="temaIcone" aria-hidden="true">🌙</span>
+        <span id="temaTexto">Modo escuro</span>
+      </button>
+
+    </aside>
+
+    <!-- Fundo escuro que aparece atrás do menu no mobile -->
+    <div class="overlay" id="overlay" hidden></div>
+
+    <!-- ===== CONTEÚDO PRINCIPAL (vazio: será preenchido pelos templates filhos) ===== -->
+    <main class="main" id="conteudo">
+      {% block content %}{% endblock %}
+    </main>
+
+  </div>
+
+  {% if request.user.is_authenticated %}
+  <div class="foto-modal" id="fotoModal" hidden>
+    <div class="foto-modal__caixa" role="dialog" aria-modal="true" aria-labelledby="fotoTitulo">
+      <h2 id="fotoTitulo">Foto de perfil</h2>
+      <form id="fotoForm" action="{% url 'salvar_foto' %}" method="post" enctype="multipart/form-data">
+        <div class="foto-modal__previa">
+          <img id="fotoPrevia" alt="Prévia da foto" hidden>
+        </div>
+        <input type="file" id="fotoArquivo" name="foto" accept="image/png,image/jpeg,image/webp" required>
+        <p class="foto-modal__erro" id="fotoErro" role="alert" hidden></p>
+        <div class="foto-modal__acoes">
+          <button type="button" class="foto-modal__btn" id="fotoCancelar">Cancelar</button>
+          <button type="submit" class="foto-modal__btn foto-modal__btn--principal">Salvar foto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+
+  <form id="csrfForm" hidden>
+    {% csrf_token %}
+  </form>
+
+  <script src="{% static 'js/base.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,552 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Paciente - UBS Web</title>
+
+    <link rel="icon" href="{% static 'img/favicon.png' %}" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <script src="{% static 'js/tema.js' %}"></script>
+
+    <style>
+        .card-container {
+            max-width: 680px;
+            width: 100%;
+            margin: 40px auto;
+        }
+
+        .cadastro-card {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .cadastro-card .row {
+            --bs-gutter-x: 1rem;
+        }
+
+        .cadastro-card .row > div {
+            min-width: 0;
+        }
+
+        .cadastro-card .form-control {
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .cadastro-card .input-group {
+            width: 100%;
+            display: flex;
+            flex-wrap: nowrap;
+        }
+
+        .cadastro-card .input-group .form-control {
+            flex: 1 1 0%;
+            width: 1%;
+            min-width: 0;
+        }
+
+        .cadastro-card .input-group-text,
+        .cadastro-card .input-group .btn {
+            flex-shrink: 0;
+        }
+
+        .cadastro-card .form-label {
+            margin-bottom: 6px;
+        }
+
+        .cadastro-card input {
+            max-width: 100%;
+        }
+
+        .cadastro-card .form-text {
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 576px) {
+            .card-container {
+                margin: 15px auto;
+            }
+
+            .cadastro-card-body {
+                padding: 20px !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="ubs-auth-bg">
+
+    <!-- BOTÃO DE TEMA -->
+    <button id="btn-tema" type="button"
+            class="tema-switch"
+            aria-label="Alternar tema claro/escuro">
+
+        <span class="tema-knob">
+            <i class="bi bi-sun-fill icone-sol"></i>
+            <i class="bi bi-moon-stars-fill icone-lua"></i>
+        </span>
+    </button>
+
+    <div class="container card-container px-3">
+
+        <div class="card cadastro-card ubs-card border-0">
+
+            <div class="ubs-top-bar"></div>
+
+            <div class="cadastro-card-body p-4 p-md-5">
+
+                <!-- CABEÇALHO -->
+                <div class="text-center mb-4">
+
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 p-3 mb-2">
+
+                        <img src="{% static 'img/logo.png' %}"
+                             alt="Logo UBS Web"
+                             width="56"
+                             height="56">
+
+                    </div>
+
+                    <h4 class="ubs-title mb-1">
+                        &bull; Cadastro de Paciente &bull;
+                    </h4>
+
+                    <p class="text-muted small mb-0">
+                        Preencha os dados para acessar o sistema da UBS
+                    </p>
+
+                    <p class="text-muted small">
+                        Campos com <span class="text-danger">*</span>
+                        são obrigatórios
+                    </p>
+
+                </div>
+
+                <!-- MENSAGENS -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show small"
+                             role="alert">
+
+                            {{ message }}
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert">
+                            </button>
+
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST" action="{% url 'cadastro' %}" autocomplete="on">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger small">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <!-- DADOS PESSOAIS -->
+                    <h6 class="fw-bold text-secondary border-bottom pb-2 mb-3">
+                        <i class="bi bi-person-vcard text-primary me-1"></i>
+                        Dados pessoais
+                    </h6>
+
+                    <div class="row g-3 mb-4">
+
+                        <!-- NOME -->
+                        <div class="col-12">
+
+                            <label for="{{ form.nome.id_for_label }}"
+                                   class="form-label fw-semibold small">
+                                {{ form.nome.label }}
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="bi bi-person-fill text-primary"></i>
+                                </span>
+
+                                {{ form.nome }}
+
+                            </div>
+
+                            {% for error in form.nome.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div class="col-md-6">
+
+                            <label for="{{ form.email.id_for_label }}"
+                                   class="form-label fw-semibold small">
+                                {{ form.email.label }}
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="bi bi-envelope-fill text-primary"></i>
+                                </span>
+
+                                {{ form.email }}
+
+                            </div>
+
+                            {% for error in form.email.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                            <div class="form-text">
+                                Você vai usar o e-mail para entrar.
+                            </div>
+
+                        </div>
+
+                        <!-- TELEFONE -->
+                        <div class="col-md-6">
+
+                            <label for="{{ form.telefone.id_for_label }}"
+                                   class="form-label fw-semibold small">
+                                {{ form.telefone.label }}
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            {{ form.telefone }}
+
+                            {% for error in form.telefone.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- CPF -->
+                        <div class="col-md-6">
+
+                            <label for="{{ form.cpf.id_for_label }}"
+                                   class="form-label fw-semibold small">
+                                {{ form.cpf.label }}
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            {{ form.cpf }}
+
+                            {% for error in form.cpf.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- DATA DE NASCIMENTO -->
+                        <div class="col-md-6">
+
+                            <label for="{{ form.data_nascimento.id_for_label }}"
+                                   class="form-label fw-semibold small">
+                                {{ form.data_nascimento.label }}
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            {{ form.data_nascimento }}
+
+                            {% for error in form.data_nascimento.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- ENDEREÇO -->
+                    <h6 class="fw-bold text-secondary border-bottom pb-2 mb-3">
+
+                        <i class="bi bi-geo-alt text-primary me-1"></i>
+                        Endereço
+
+                    </h6>
+
+                    <div class="row g-3 mb-4">
+
+                        <!-- RUA -->
+                        <div class="col-md-8">
+
+                            <label for="{{ form.rua.id_for_label }}"
+                                   class="form-label fw-semibold small">
+                                {{ form.rua.label }}
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            {{ form.rua }}
+
+                            {% for error in form.rua.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- NÚMERO -->
+                        <div class="col-md-4">
+
+                            <label for="{{ form.numero.id_for_label }}"
+                                   class="form-label fw-semibold small">
+                                {{ form.numero.label }}
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            {{ form.numero }}
+
+                            {% for error in form.numero.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- CEP -->
+                        <div class="col-md-4">
+
+                            <label for="{{ form.cep.id_for_label }}"
+                                   class="form-label fw-semibold small">
+                                {{ form.cep.label }}
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            {{ form.cep }}
+
+                            {% for error in form.cep.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- BAIRRO -->
+                        <div class="col-md-4">
+
+                            <label for="{{ form.bairro.id_for_label }}"
+                                   class="form-label fw-semibold small">
+                                {{ form.bairro.label }}
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            {{ form.bairro }}
+
+                            {% for error in form.bairro.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- CIDADE -->
+                        <div class="col-md-4">
+
+                            <label for="{{ form.cidade.id_for_label }}"
+                                   class="form-label fw-semibold small">
+                                {{ form.cidade.label }}
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            {{ form.cidade }}
+
+                            {% for error in form.cidade.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- DADOS DE ACESSO -->
+                    <h6 class="fw-bold text-secondary border-bottom pb-2 mb-3">
+
+                        <i class="bi bi-shield-lock text-primary me-1"></i>
+                        Dados de acesso
+
+                    </h6>
+
+                    <div class="row g-3 mb-4">
+
+                        <!-- SENHA -->
+                        <div class="col-md-6">
+
+                            <label for="{{ form.senha.id_for_label }}"
+                                   class="form-label fw-semibold small">
+                                {{ form.senha.label }}
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock-fill text-primary"></i>
+                                </span>
+
+                                {{ form.senha }}
+
+                                <button class="btn btn-outline-secondary border-0 bg-body-secondary"
+                                        type="button"
+                                        onclick="toggleSenha('{{ form.senha.id_for_label }}', this)"
+                                        aria-label="Mostrar senha">
+
+                                    <i class="bi bi-eye"></i>
+
+                                </button>
+
+                            </div>
+
+                            {% for error in form.senha.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                            <div class="form-text">
+                                Mínimo de 8 caracteres, não só números.
+                            </div>
+
+                        </div>
+
+                        <!-- CONFIRMAR SENHA -->
+                        <div class="col-md-6">
+
+                            <label for="{{ form.confirmar_senha.id_for_label }}"
+                                   class="form-label fw-semibold small">
+                                {{ form.confirmar_senha.label }}
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock-fill text-primary"></i>
+                                </span>
+
+                                {{ form.confirmar_senha }}
+
+                                <button class="btn btn-outline-secondary border-0 bg-body-secondary"
+                                        type="button"
+                                        onclick="toggleSenha('{{ form.confirmar_senha.id_for_label }}', this)"
+                                        aria-label="Mostrar senha">
+
+                                    <i class="bi bi-eye"></i>
+
+                                </button>
+
+                            </div>
+
+                            {% for error in form.confirmar_senha.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOTÕES -->
+                    <div class="d-grid gap-2 mt-4">
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg fw-semibold">
+
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            Concluir cadastro
+
+                        </button>
+
+                        <a href="{% url 'login' %}"
+                           class="btn btn-outline-secondary">
+
+                            <i class="bi bi-arrow-left me-2"></i>
+                            Voltar para a área de login
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- RODAPÉ -->
+        <p class="text-center text-muted small mt-4 mb-3">
+            <i class="bi bi-heart-pulse text-danger me-1"></i>
+            UBS Web &bull; Projeto Didático PDS 2026
+        </p>
+
+    </div>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+    <!-- VISUALIZAR SENHA -->
+    <script>
+        function toggleSenha(id, botao) {
+
+            const input = document.getElementById(id);
+            const icone = botao.querySelector('i');
+
+            if (!input || !icone) return;
+
+            if (input.type === 'password') {
+
+                input.type = 'text';
+
+                icone.classList.remove('bi-eye');
+                icone.classList.add('bi-eye-slash');
+
+                botao.setAttribute('aria-label', 'Ocultar senha');
+
+            } else {
+
+                input.type = 'password';
+
+                icone.classList.remove('bi-eye-slash');
+                icone.classList.add('bi-eye');
+
+                botao.setAttribute('aria-label', 'Mostrar senha');
+
+            }
+        }
+    </script>
+
+</body>
+</html>

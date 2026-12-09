@@ -1,0 +1,166 @@
+{% extends "setorfinanceiro/setor.html" %}
+{% load static %}
+
+{% block title %}
+    Receitas — Meu Bolso
+{% endblock %}
+
+{% block menu_receitas %}
+    active
+{% endblock %}
+
+{% block content %}
+
+    <header class="page-head">
+        <div>
+            <h1>Receitas</h1>
+            <p>Registre e acompanhe os valores que você recebeu.</p>
+        </div>
+    </header>
+
+    <!-- Formulário de cadastro -->
+    <div class="card" style="margin-bottom:24px">
+
+        <h2 class="section-title">Nova receita</h2>
+
+        <form class="inline-form" id="form-receita">
+
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="valor">Valor recebido</label>
+
+                <input
+                    type="number"
+                    id="valor"
+                    name="valor"
+                    placeholder="0.00"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="data">Data do recebimento</label>
+
+                <input
+                    type="date"
+                    id="data"
+                    name="data"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="categoria">Categoria</label>
+
+                <select
+                    id="categoria"
+                    name="categoria"
+                    required
+                >
+                    <option value="">
+                        Selecione uma categoria
+                    </option>
+                </select>
+            </div>
+
+            <div class="field" style="flex:2">
+                <label for="descricao">Descrição / origem</label>
+
+                <input
+                    type="text"
+                    id="descricao"
+                    name="descricao"
+                    placeholder="Ex: Salário, venda ou serviço"
+                    maxlength="255"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn btn-accent">
+                Salvar receita
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Indicadores das receitas exibidas -->
+    <div class="grid grid-2" style="margin-bottom:24px">
+
+        
+
+
+    </div>
+
+    <!-- Histórico e filtros -->
+    <div class="card">
+
+        <div class="toolbar">
+            <h2 class="section-title">
+                Histórico de receitas
+            </h2>
+
+            <div class="inline-form" style="gap:8px">
+
+                <select
+                    id="filtro_categoria"
+                    aria-label="Filtrar receitas por categoria"
+                    style="
+                        padding:8px 10px;
+                        border-radius:6px;
+                        border:1px solid var(--border);
+                        font-size:13px;
+                    "
+                >
+                    <option value="">
+                        Todas as categorias
+                    </option>
+                </select>
+
+                <select
+                    id="filtro_mes"
+                    aria-label="Filtrar receitas por mês"
+                    style="
+                        padding:8px 10px;
+                        border-radius:6px;
+                        border:1px solid var(--border);
+                        font-size:13px;
+                    "
+                >
+                    <option value="">
+                        Todos os meses
+                    </option>
+                </select>
+
+            </div>
+        </div>
+
+        <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Categoria</th>
+                        <th>Descrição / origem</th>
+                        <th class="num">Valor recebido</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="lista-receitas">
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            Nenhuma receita cadastrada.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+    <script src="{% static 'js/receitas.js' %}"></script>
+
+{% endblock %}

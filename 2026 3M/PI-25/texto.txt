@@ -1,0 +1,49 @@
+Criar pasta do projeto
+Abrir no vs code juntamente com o terminal
+Criar o ambiente virtual - VENV - (python -m venv ./venv)
+Ativar o ambiente virtual (venv\Scripts\activate)
+Selecionar o interpretador (venv)
+Instalar o django (pip install django) --- atualiza-lo (python.exe -m pip install --upgrade pip)
+Ver as dependencias do projeto ()
+Criar arquivo (requirements.txt) na raiz
+Salvar as dependencias (pip freeze > requirements.txt)
+!X! ver comandos jango (django-admin help)
+
+Criar o projeto django (django-admin startproject setup .)
+Mudar configurações no setins de SETUP (linguagem(pt-br) e local(America/Sao_Paulo))
+Subir no servido/Testas no navegadr(python manage.py runserver) -- Derrubar o servidor
+
+instalar o dotenv(pip install python-dotenv) e atualizar o requirements(pip freeze > requirements.txt).
+Criar o arquivo .env na raiz e colocar a secret key sem as aspas lá
+importar o OS e o dotenv no settings.py(import os; from dotenv import load_dotenv)
+Chamar a função load_dotenv()
+Colocar a "nova" chave no seetings.py  (SECRET_KEY = str(os.getenv('SECRET_KEY')))
+
+Criar um arquivo .gitignore para colocar os arquivos que não irão ao github
+pesquisar no gitignore.io "Django" para ter os arquivos
+enviar para o github
+git init
+git remote add origin https://github.com/L4rt/Projeto_PLANIF.git
+git commit -m "Projeto Planif - inicio"                 
+git branch -M main
+git push -u origin main
+
+Criar um/os apps na raiz (python manage.py startapp tarefas)
+registrar os apps - colocar o noma dado a eles no installed apps no settings.py do setup
+criar uma função no view do app para exibir informações na tela.
+Criar um arqivo urls.py em cada app e Definir a rota no urls.py do apps
+Ligar ao urls.py de cada app no setup
+
+Criar arquivo templates - criar o base.html - criar pastas para cada app - criar os htmls
+importar o path include no urls.py do setup
+adicionar 'DIRS': [BASE_DIR / 'templates'] no setings.py do setup, na parte do templates
+colocar no 'app_dir' do settings.py do setup = True
+Renderizar o html através da view do app
+criar a pasta static e nela pasta css, js e img.
+
+Criar o super user para ter acesso aos models e banco de dados para ver se funciona e fazer testes
+Criação do super user(test;12345678)
+
+Colocar no documento que o link do email deve-se apagar o ultimo = que aparecer e utilizar o link completo sem isso(ver se precisa).
+
+Fazer alterações no modo escuro para dar para ver icones e algmas letras de botões.

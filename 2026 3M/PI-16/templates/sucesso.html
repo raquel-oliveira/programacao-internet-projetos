@@ -1,0 +1,26 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Agendamento Confirmado{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="card shadow p-4 text-center">
+        <h2 class="text-success">
+            Agendamento realizado com sucesso!
+        </h2>
+
+        <p class="mt-3">
+            Seu horário foi reservado.
+        </p>
+
+        <a href="{% url 'agendar' %}" class="btn btn-primary mt-3">
+            Voltar para Agendamentos
+        </a>
+
+        <a href="{% url 'home' %}" class="btn btn-secondary mt-2">
+            Voltar para a página inicial
+        </a>
+    </div>
+</div>
+{% endblock %}

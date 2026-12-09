@@ -1,0 +1,36 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Cadastro - Tarefinhas IF{% endblock %}
+
+{% block content %}
+
+<div class="login-container">
+
+    <h1>Criar conta</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        
+{% if formulario.errors %}
+<div class="mensagem-erro">
+    Não foi possível realizar o cadastro.
+    Verifique os erros abaixo.
+</div>
+{% endif %}
+
+{{ formulario.as_p }}
+
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <p>
+        Já possui uma conta?
+        <a href="{% url 'login' %}">Entrar</a>
+    </p>
+
+</div>
+
+{% endblock %}

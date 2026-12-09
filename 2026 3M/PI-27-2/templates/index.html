@@ -1,0 +1,192 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUARTE | Controle de Materiais</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <header class="topo">
+        <div class="marca">
+            <img src="{% static 'img/logo.webp' %}"
+                 alt="NUARTE" class="logo">
+        </div>
+
+        <span class="identificacao">
+            IFRN — Campus São Gonçalo do Amarante
+        </span>
+    </header>
+
+    <section class="banner">
+        <img src="{% static 'img/logo.webp' %}"
+             alt="NUARTE" class="logo-banner">
+
+        <h1>Gestão de acervo</h1>
+        <p>Sistema de empréstimos e devoluções de materiais</p>
+    </section>
+
+    <main class="container">
+        <section class="resumo">
+            <article class="cartao-resumo">
+                <span class="resumo-icone">▤</span>
+                <div><p>Total de registros</p><strong>{{ total|default:"0" }}</strong></div>
+            </article>
+            <article class="cartao-resumo">
+                <span class="resumo-icone verde">↗</span>
+                <div><p>Empréstimos em aberto</p><strong>{{ em_aberto|default:"0" }}</strong></div>
+            </article>
+        </section>
+
+        {% if messages %}
+            {% for mensagem in messages %}
+                <div class="alerta {% if mensagem.tags == 'success' %}sucesso{% elif mensagem.tags == 'error' %}erro{% else %}{{ mensagem.tags }}{% endif %}">
+                    {{ mensagem }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <nav class="abas">
+            <a class="{% if aba != 'devolucoes' %}ativa{% endif %}"
+               href="{% url 'index' %}?aba=emprestimos">＋ Empréstimos</a>
+            <a class="{% if aba == 'devolucoes' %}ativa{% endif %}"
+               href="{% url 'index' %}?aba=devolucoes">↩ Devoluções</a>
+        </nav>
+
+        {% if aba != 'devolucoes' %}
+        <section class="painel">
+            <div class="titulo-painel">
+                <div>
+                    <h3>Registrar empréstimo</h3>
+                    <p>Informe os dados do material que está saindo.</p>
+                </div>
+                <span class="etiqueta">Nova saída</span>
+            </div>
+
+            <form action="{% url 'index' %}" method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="acao" value="emprestar">
+
+                <div class="grade-form">
+                    <label>Data de saída
+                        <input type="date" name="data_saida" required>
+                    </label>
+                    <label>Tipo de material
+                        <input type="text" name="tipo_material" placeholder="Ex.: Violão, microfone, cabo..." required>
+                    </label>
+                    <label>Matrícula do estudante
+                        <input type="text" name="matricula_estudante" placeholder="Digite a matrícula" required>
+                    </label>
+                    <label>Matrícula do bolsista responsável
+                        <input type="text" name="matricula_bolsista" placeholder="Digite a matrícula do bolsista" required>
+                    </label>
+                </div>
+                <button class="botao-emprestimo" type="submit">Registrar empréstimo</button>
+            </form>
+        </section>
+
+        {% else %}
+        <section class="painel">
+            <div class="titulo-painel">
+                <div>
+                    <h3>Registrar devolução</h3>
+                    <p>Selecione o empréstimo e informe as condições do material.</p>
+                </div>
+                <span class="etiqueta">Entrada</span>
+            </div>
+
+            {% if pendentes %}
+            <form action="{% url 'index' %}" method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="acao" value="devolver">
+
+                <div class="grade-form">
+                    <label class="campo-largo">Material emprestado
+                        <select name="emprestimo_id" required>
+                            <option value="">Selecione um empréstimo em aberto</option>
+                            {% for item in pendentes %}
+                            <option value="{{ item.id }}">
+                                #{{ item.id }} — {{ item.tipo_material }} | Estudante: {{ item.matricula_estudante }} | Saída: {{ item.data_saida }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <label>Data da devolução
+                        <input type="date" name="data_devolucao" required>
+                    </label>
+                    <label>Estado do material
+                        <select name="estado_devolucao" required>
+                            <option value="">Selecione o estado</option>
+                            <option value="Em perfeito estado">Em perfeito estado</option>
+                            <option value="Bom estado">Bom estado</option>
+                            <option value="Com avarias">Com avarias</option>
+                            <option value="Danificado">Danificado</option>
+                            <option value="Incompleto">Incompleto</option>
+                        </select>
+                    </label>
+                </div>
+                <button class="botao-devolucao" type="submit">Confirmar devolução</button>
+            </form>
+            {% else %}
+                <div class="vazio">Não há empréstimos pendentes de devolução.</div>
+            {% endif %}
+        </section>
+        {% endif %}
+
+        <section class="painel historico">
+            <div class="titulo-painel">
+                <div>
+                    <h3>Histórico de movimentações</h3>
+                    <p>Consulte todos os empréstimos e suas devoluções.</p>
+                </div>
+            </div>
+
+            {% if registros %}
+            <div class="tabela-responsiva">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Material</th>
+                            <th>Estudante</th>
+                            <th>Bolsista</th>
+                            <th>Data de saída</th>
+                            <th>Data de devolução</th>
+                            <th>Estado</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in registros %}
+                        <tr>
+                            <td>
+                                <strong>{{ item.tipo_material }}</strong>
+                                <small>Registro #{{ item.id }}</small>
+                            </td>
+                            <td>{{ item.matricula_estudante }}</td>
+                            <td>{{ item.matricula_bolsista }}</td>
+                            <td>{{ item.data_saida }}</td>
+                            <td>{{ item.data_devolucao|default:"—" }}</td>
+                            <td>{{ item.estado_devolucao|default:"—" }}</td>
+                            <td>
+                                {% if item.data_devolucao %}
+                                    <span class="status devolvido">Devolvido</span>
+                                {% else %}
+                                    <span class="status aberto">Em aberto</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <div class="vazio">Ainda não existem movimentações cadastradas.</div>
+            {% endif %}
+        </section>
+
+        <footer>NUARTE • Sistema de gerenciamento de materiais</footer>
+    </main>
+</body>
+</html>

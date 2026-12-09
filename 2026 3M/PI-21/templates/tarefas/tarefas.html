@@ -1,0 +1,284 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - UBS Web</title>
+
+    <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- Script de Tema -->
+    <script src="{% static 'js/tema.js' %}"></script>
+
+    <!-- CSS local -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="bg-body-tertiary d-flex flex-column min-vh-100">
+
+    <!-- Botão de alternar tema -->
+    <button id="btn-tema" type="button" class="tema-switch"
+        aria-label="Alternar tema claro/escuro">
+
+        <span class="tema-knob">
+            <i class="bi bi-sun-fill icone-sol"></i>
+            <i class="bi bi-moon-stars-fill icone-lua"></i>
+        </span>
+
+    </button>
+
+    <div class="container my-auto py-4">
+
+        <div class="row justify-content-center align-items-center">
+
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+
+                <!-- Card de Login -->
+                <div class="card shadow-lg border-0 rounded-4 overflow-hidden bg-body">
+
+                    <!-- Faixa superior -->
+                    <div class="bg-primary text-white text-center py-2 px-3 small fw-semibold">
+
+                        <i class="bi bi-hospital me-1"></i>
+                        Unidade Básica de Saúde &bull; Atendimento Digital
+
+                    </div>
+
+                    <div class="card-body p-4 p-md-5">
+
+                        <!-- Logo e Título -->
+                        <div class="text-center mb-4">
+
+                            <div class="d-inline-flex align-items-center justify-content-center bg-primary-subtle rounded-circle p-3 mb-3">
+
+                                <img src="{% static 'img/logo.png' %}"
+                                    alt="Logo UBS Web"
+                                    width="56"
+                                    height="56"
+                                    class="object-fit-contain">
+
+                            </div>
+
+                            <h4 class="fw-bold text-primary mb-1">
+                                UBS Web
+                            </h4>
+
+                            <p class="text-body-secondary small mb-0">
+                                Acesse sua conta para gerenciar pacientes e consultas
+                            </p>
+
+                        </div>
+
+                        <!-- Mensagens do Django -->
+                        {% if messages %}
+
+                            {% for message in messages %}
+
+                                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show small py-2 d-flex align-items-center"
+                                    role="alert">
+
+                                    <i class="bi bi-exclamation-circle-fill me-2"></i>
+
+                                    <div>{{ message }}</div>
+
+                                    <button type="button"
+                                        class="btn-close btn-sm"
+                                        data-bs-dismiss="alert"
+                                        aria-label="Fechar">
+                                    </button>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                        <!-- Formulário de Login -->
+                        <form method="POST" action="">
+
+                            {% csrf_token %}
+
+                            <!-- E-mail -->
+                            <div class="mb-3">
+
+                                <label for="email"
+                                    class="form-label fw-semibold small text-body-secondary">
+
+                                    E-mail cadastrado
+
+                                </label>
+
+                                <div class="input-group input-group-lg">
+
+                                    <span class="input-group-text bg-body-tertiary border-end-0 text-primary">
+                                        <i class="bi bi-envelope"></i>
+                                    </span>
+
+                                    <input
+                                        type="email"
+                                        class="form-control fs-6 bg-body-tertiary border-start-0 ps-1"
+                                        id="email"
+                                        name="email"
+                                        placeholder="exemplo@ubs.com.br"
+                                        required
+                                        autofocus>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Senha -->
+                            <div class="mb-3">
+
+                                <label for="password"
+                                    class="form-label fw-semibold small text-body-secondary">
+
+                                    Senha
+
+                                </label>
+
+                                <div class="input-group input-group-lg">
+
+                                    <span class="input-group-text bg-body-tertiary border-end-0 text-primary">
+                                        <i class="bi bi-lock"></i>
+                                    </span>
+
+                                    <input
+                                        type="password"
+                                        class="form-control fs-6 bg-body-tertiary border-start-0 border-end-0 ps-1"
+                                        id="password"
+                                        name="password"
+                                        placeholder="Digite sua senha"
+                                        required>
+
+                                    <button
+                                        class="btn bg-body-tertiary border border-start-0 text-body-secondary"
+                                        type="button"
+                                        id="btnVerSenha"
+                                        title="Mostrar ou ocultar senha">
+
+                                        <i class="bi bi-eye" id="iconeOlho"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Lembrar-me -->
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                                <div class="form-check">
+
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        id="lembrar"
+                                        name="lembrar">
+
+                                    <label class="form-check-label small text-body-secondary"
+                                        for="lembrar">
+
+                                        Lembrar de mim
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Botão Entrar -->
+                            <div class="d-grid">
+
+                                <button type="submit"
+                                    class="btn btn-primary btn-lg fw-semibold rounded-3 shadow-sm">
+
+                                    <i class="bi bi-box-arrow-in-right me-1"></i>
+                                    Entrar no Sistema
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <!-- Divisor -->
+                        <hr class="my-4 opacity-25">
+
+                        <!-- Informação sobre cadastro -->
+                        <div class="text-center">
+
+                            <p class="text-body-secondary small mb-0">
+
+                                <i class="bi bi-info-circle text-primary me-1"></i>
+
+                                O cadastro de pacientes é realizado exclusivamente pelos funcionários da UBS.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Rodapé -->
+                <p class="text-center text-body-secondary small mt-4 mb-0">
+
+                    <i class="bi bi-heart-pulse text-danger me-1"></i>
+
+                    UBS Web &bull; Projeto Didático PDS 2026
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript local -->
+    <script src="{% static 'js/script.js' %}"></script>
+
+    <!-- Mostrar/Ocultar senha -->
+    <script>
+
+        document.getElementById('btnVerSenha').addEventListener('click', function () {
+
+            const input = document.getElementById('password');
+            const icone = document.getElementById('iconeOlho');
+
+            if (input.type === 'password') {
+
+                input.type = 'text';
+
+                icone.classList.remove('bi-eye');
+                icone.classList.add('bi-eye-slash');
+
+            } else {
+
+                input.type = 'password';
+
+                icone.classList.remove('bi-eye-slash');
+                icone.classList.add('bi-eye');
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends 'usuarios/recuperar_base.html' %}
+{% block conteudo %}
+<p class="brand__tagline">Informe o e-mail da sua conta para receber o link de redefinição.</p>
+
+<form method="post" class="login-form" novalidate>
+    {% csrf_token %}
+    <div class="field">
+        <label for="id_email" class="field__label">E-mail cadastrado</label>
+        <div class="field__control">
+            <input type="email" name="email" id="id_email" class="field__input"
+                   placeholder="Digite seu e-mail" autocomplete="email"
+                   value="{{ form.email.value|default:'' }}" required>
+        </div>
+        {% for erro in form.email.errors %}
+            <span class="field__error" role="alert">{{ erro }}</span>
+        {% endfor %}
+    </div>
+    <button type="submit" class="btn-primary">Enviar link</button>
+</form>
+
+<p class="signup"><a href="{% url 'login' %}" class="link">Voltar ao login</a></p>
+{% endblock %}

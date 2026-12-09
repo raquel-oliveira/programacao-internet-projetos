@@ -1,0 +1,49 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Lista de Clientes
+{% endblock %}
+
+{% block content %}
+
+<h1>Gerenciamento de Clientes</h1>
+<p>Consulte os clientes cadastrados no sistema.</p>
+
+<a href="{% url 'novo_cliente' %}">+ Novo cliente</a>
+<a href="{% url 'lista_tarefas' %}">Voltar para tarefas</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Telefone</th>
+            <th>CPF/CNPJ</th>
+            <th>Endereço</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for cliente in clientes %}
+        <tr>
+            <td>{{ cliente.nome }}</td>
+            <td>{{ cliente.email|default:"Não informado" }}</td>
+            <td>{{ cliente.telefone|default:"Não informado" }}</td>
+            <td>{{ cliente.cpf_cnpj|default:"Não informado" }}</td>
+            <td>{{ cliente.endereco|default:"Não informado" }}</td>
+            <td>
+    <a href="{% url 'editar_cliente' cliente.id %}">Editar</a>
+    <a href="{% url 'excluir_cliente' cliente.id %}">Excluir</a>
+</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">Nenhum cliente cadastrado.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

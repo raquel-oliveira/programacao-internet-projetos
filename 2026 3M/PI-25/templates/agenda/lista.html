@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Compromissos | PLANIF{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/agenda.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="comp">
+  <header class="comp__topo">
+    <h1>Meus compromissos</h1>
+    <div class="comp__acoes">
+      <a class="btn btn--principal" href="{% url 'criar' 'evento' %}">+ Novo evento</a>
+      <a class="btn btn--principal" href="{% url 'criar' 'tarefa' %}">+ Nova tarefa</a>
+    </div>
+  </header>
+
+  {% for m in messages %}<p class="msg msg--ok" role="status">{{ m }}</p>{% endfor %}
+
+    {% if filtrando %}
+  <p class="msg msg--info" role="status">
+    Resultados{% if busca %} para <strong>"{{ busca }}"</strong>{% endif %} no calendário
+    <strong>{{ calendario_ativo.nome }}</strong>.
+    <a href="{% url 'lista' %}">Limpar pesquisa</a>
+  </p>
+  {% endif %}
+
+  <p class="vazio">{% if filtrando %}Nenhum evento encontrado.{% else %}Nenhum evento cadastrado.{% endif %}</p>
+  <p class="vazio">{% if filtrando %}Nenhuma tarefa encontrada.{% else %}Nenhuma tarefa cadastrada.{% endif %}</p>
+
+  <h2>Eventos</h2>
+  {% if eventos %}
+  <table class="tabela">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Data</th>
+        <th>Horário</th>
+        <th>Prioridade</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in eventos %}
+      <tr>
+        <td data-rotulo="Título">{{ e.titulo }}</td>
+        <td data-rotulo="Data">{{ e.data|date:"d/m/Y" }}</td>
+        <td data-rotulo="Horário">{{ e.horario|time:"H:i" }}</td>
+        <td data-rotulo="Prioridade">{{ e.get_prioridade_display }}</td>
+        <td class="tabela__acoes">
+          <a href="{% url 'editar' 'evento' e.pk %}">Editar</a>
+          <a href="{% url 'excluir' 'evento' e.pk %}">Excluir</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="vazio">Nenhum evento cadastrado.</p>
+  {% endif %}
+
+  <p class="vazio">{% if filtrando %}Nenhum evento encontrado.{% else %}Nenhum evento cadastrado.{% endif %}</p>
+  <p class="vazio">{% if filtrando %}Nenhuma tarefa encontrada.{% else %}Nenhuma tarefa cadastrada.{% endif %}</p>
+
+  <h2>Tarefas</h2>
+  {% if tarefas %}
+  <table class="tabela">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Data</th>
+        <th>Horário</th>
+        <th>Prioridade</th>
+        <th>Situação</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in tarefas %}
+      <tr>
+        <td data-rotulo="Título">{{ t.titulo }}</td>
+        <td data-rotulo="Data">{{ t.data|date:"d/m/Y" }}</td>
+        <td data-rotulo="Horário">{{ t.horario|time:"H:i" }}</td>
+        <td data-rotulo="Prioridade">{{ t.get_prioridade_display }}</td>
+        <td data-rotulo="Situação">{% if t.concluida %}Concluída{% else %}Pendente{% endif %}</td>
+        <td class="tabela__acoes">
+          <form method="post" action="{% url 'concluir' t.pk %}">
+            {% csrf_token %}
+            <button type="submit">{% if t.concluida %}Reabrir{% else %}Concluir{% endif %}</button>
+          </form>
+          <a href="{% url 'editar' 'tarefa' t.pk %}">Editar</a>
+          <a href="{% url 'excluir' 'tarefa' t.pk %}">Excluir</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="vazio">Nenhuma tarefa cadastrada.</p>
+  {% endif %}
+</section>
+{% endblock %}

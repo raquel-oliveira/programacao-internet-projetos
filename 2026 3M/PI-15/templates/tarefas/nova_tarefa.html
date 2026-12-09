@@ -1,0 +1,21 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Nova Tarefa
+{% endblock %}
+
+{% block content %}
+
+<h1>Cadastrar nova tarefa</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ formulario.as_p }}
+
+    <button type="submit">Salvar tarefa</button>
+    <a href="{% url 'lista_tarefas' %}">Cancelar</a>
+</form>
+
+{% endblock %}

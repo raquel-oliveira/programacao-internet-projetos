@@ -1,0 +1,21 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Editar Categoria
+{% endblock %}
+
+{% block content %}
+
+<h1>Editar categoria</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ formulario.as_p }}
+
+    <button type="submit">Salvar alterações</button>
+    <a href="{% url 'lista_categorias' %}">Cancelar</a>
+</form>
+
+{% endblock %}

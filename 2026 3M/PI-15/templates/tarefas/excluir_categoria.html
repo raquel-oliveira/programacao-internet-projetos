@@ -1,0 +1,25 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Excluir Categoria
+{% endblock %}
+
+{% block content %}
+
+<h1>Excluir categoria</h1>
+
+<p>Tem certeza que deseja excluir {{ categoria.nome }}?</p>
+
+{% if erro %}
+    <p style="color: red;">{{ erro }}</p>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <button type="submit">Confirmar exclusão</button>
+    <a href="{% url 'lista_categorias' %}">Cancelar</a>
+</form>
+
+{% endblock %}

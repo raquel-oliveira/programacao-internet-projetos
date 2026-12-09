@@ -1,0 +1,11 @@
+{% autoescape off %}Olá, {{ user.nome }}!
+
+Recebemos um pedido para redefinir a senha da sua conta no PLANIF.
+Para criar uma nova senha, acesse o link abaixo:
+
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+
+O link é válido por pouco tempo. Se você não fez esse pedido, ignore este e-mail.
+
+Equipe PLANIF
+{% endautoescape %}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ARCH - LabMAKER{% endblock %}</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+    {% block extra_css %}{% endblock %}
+
+    <!-- O tema vem por último para suas cores prevalecerem -->
+    <link rel="stylesheet" id="theme-stylesheet"
+          href="{% static 'css/themes/light.css' %}"
+          data-light-url="{% static 'css/themes/light.css' %}"
+          data-dark-url="{% static 'css/themes/dark.css' %}">
+    <script src="{% static 'js/base.js' %}"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <a href="{% url 'home' %}" class="brand" style="text-decoration: none;" title="Menu inicial">
+                <h1>ARCH</h1>
+            </a>
+
+            <div class="sidebar-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="sidebarSearch" placeholder="Procure por abas" autocomplete="off">
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="{% if request.path == '/' %}active{% endif %}">
+                        <a href="{% url 'home' %}"><i class="fa-solid fa-house"></i> <span>Menu inicial</span></a>
+                    </li>
+                    <li class="{% if '/movimentacoes' in request.path %}active{% endif %}">
+                        <a href="{% url 'movimentacoes' %}"><i class="fa-solid fa-right-left"></i> <span>Movimentações</span></a>
+                    </li>
+                    <li class="{% if '/itens/' in request.path and '/movimentacoes' not in request.path %}active{% endif %}">
+                        <a href="{% url 'estoque' %}"><i class="fa-solid fa-box"></i> <span>Estoque</span></a>
+                    </li>
+                    <li class="{% if '/usuarios/' in request.path and '/usuarios/perfil' not in request.path %}active{% endif %}">
+                        <a href="{% url 'usuarios' %}"><i class="fa-solid fa-user-shield"></i> <span>Autorizados</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h2 class="page-title">{% block page_title %}Estoque do LabMAKER{% endblock %}</h2>
+                <div class="user-profile">
+
+<label class="switch" for="switch" title="Alternar tema claro/escuro">
+    <input id="switch" type="checkbox" class="circle">
+
+    <svg
+        viewBox="0 0 384 512"
+        xmlns="http://www.w3.org/2000/svg"
+        class="moon svg"
+        aria-hidden="true"
+    >
+        <path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/>
+    </svg>
+
+    <div class="sun svg" aria-hidden="true">
+        <span class="dot"></span>
+    </div>
+</label>
+
+                    <div class="notif">
+                        <button type="button" class="btn-icon notif-btn" id="notifBtn" title="Notificações" aria-expanded="false">
+                            <i class="fa-regular fa-bell"></i>
+                            {% if notificacoes_total %}<span class="notif-badge">{{ notificacoes_total }}</span>{% endif %}
+                        </button>
+                        <div class="notif-panel" id="notifPanel" hidden>
+                            <div class="notif-title">Devoluções em atraso</div>
+                            {% for m in notificacoes_atraso %}
+                            <a href="{% url 'movimentacoes' %}?q={{ m.emprestado_a|urlencode }}&campo=pessoa" class="notif-item">
+                                <strong>{{ m.item.nome }}</strong> ({{ m.pendente }} un.)
+                                <span>{{ m.emprestado_a }} &middot; {{ m.dias_atraso }} dia{{ m.dias_atraso|pluralize }} de atraso
+                                (previsto {{ m.data_prevista|date:"d/m/Y" }})</span>
+                            </a>
+                            {% empty %}
+                            <div class="notif-empty">Nenhuma devolução em atraso.</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <a href="{% url 'logout' %}" class="btn-icon" title="Sair">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </a>
+                    <a href="{% url 'perfil' %}" class="avatar" title="{{ user.first_name|default:user.username }} - {{ tipo_usuario }}">
+                        <i class="fa-solid fa-user"></i>
+                    </a>
+                </div>
+            </header>
+
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="msg msg-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

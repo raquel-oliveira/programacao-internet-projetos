@@ -1,0 +1,44 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Lista de Categorias
+{% endblock %}
+
+{% block content %}
+
+<h1>Gerenciamento de Categorias</h1>
+
+<p>Consulte as categorias cadastradas no sistema.</p>
+
+<a href="{% url 'nova_categoria' %}">Nova categoria</a>
+<a href="{% url 'lista_tarefas' %}">Voltar para tarefas</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for categoria in categorias %}
+        <tr>
+            <td>{{ categoria.nome }}</td>
+            <td>{{ categoria.descricao|default:"Sem descrição" }}</td>
+            <td>
+                <a href="{% url 'editar_categoria' categoria.id %}">Editar</a>
+                <a href="{% url 'excluir_categoria' categoria.id %}">Excluir</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">Nenhuma categoria cadastrada.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

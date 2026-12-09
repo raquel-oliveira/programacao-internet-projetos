@@ -1,0 +1,867 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPE — Planner</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #101114;
+            --panel: #191b20;
+            --panel2: #20232a;
+            --text: #f4f4f4;
+            --muted: #a5a8b0;
+            --accent: #f5c542;
+            --border: #30333a;
+            --input: #111318;
+            --glow: rgba(245, 197, 66, .12);
+        }
+
+        body.light {
+            --bg: #edf5fa;
+            --panel: #ffffff;
+            --panel2: #e4f0f8;
+            --text: #18364e;
+            --muted: #607b91;
+            --accent: #2585c7;
+            --border: #cbdde9;
+            --input: #f7fbfe;
+            --glow: rgba(37, 133, 199, .12);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            transition: background .3s, color .3s;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* DETALHES DECORATIVOS DO FUNDO */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            top: -180px;
+            right: -140px;
+            border-radius: 50%;
+            background: var(--glow);
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            bottom: -150px;
+            left: 180px;
+            border-radius: 50%;
+            background: var(--glow);
+            filter: blur(85px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 28px 18px;
+            background: var(--panel);
+            border-right: 1px solid var(--border);
+            transition: background .3s, border .3s;
+            z-index: 10;
+        }
+
+        /* LOGO SIPE */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--accent);
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 35px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .brand img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+            animation: flutuar 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 7px var(--glow));
+            transition: transform .3s;
+        }
+
+        .brand:hover img {
+            transform: scale(1.12) rotate(-5deg);
+        }
+
+        .brand span {
+            text-shadow: 0 0 15px var(--glow);
+        }
+
+        @keyframes flutuar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* MENU */
+
+        .nav-link {
+            color: var(--muted);
+            padding: 13px 15px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            border: 0;
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            transition: .25s ease;
+        }
+
+        .nav-link i {
+            margin-right: 7px;
+            transition: transform .25s;
+        }
+
+        .nav-link:hover i {
+            transform: translateX(3px);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--panel2);
+            color: var(--accent);
+            transform: translateX(3px);
+        }
+
+        .nav-link.active {
+            box-shadow: inset 3px 0 var(--accent);
+        }
+
+        /* CONTEÚDO */
+
+        .main {
+            margin-left: 245px;
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-title {
+            font-weight: 700;
+            letter-spacing: -.5px;
+        }
+
+        .card-sipe {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 22px;
+            height: 100%;
+            transition: transform .25s ease, border-color .25s, box-shadow .25s, background .3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-sipe:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            box-shadow: 0 8px 25px var(--glow);
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: bold;
+            color: var(--accent);
+            transition: transform .25s;
+        }
+
+        .card-sipe:hover .stat-number {
+            transform: scale(1.04);
+        }
+
+        .muted { color: var(--muted); }
+
+        /* ANIMAÇÃO DAS SEÇÕES */
+
+        .section { display: none; }
+
+        .section.active {
+            display: block;
+            animation: aparecer .35s ease;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* FORMULÁRIOS */
+
+        .form-control, .form-select {
+            background: var(--input);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: var(--input);
+            color: var(--text);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 .2rem var(--glow);
+        }
+
+        .form-control::placeholder { color: var(--muted); }
+
+        .form-select option {
+            background: var(--panel);
+            color: var(--text);
+        }
+
+        /* BOTÕES */
+
+        .btn-accent {
+            background: var(--accent);
+            color: #151515;
+            border: 0;
+            font-weight: bold;
+            padding: 10px 17px;
+            transition: transform .2s, box-shadow .2s, opacity .2s;
+        }
+
+        .btn-accent:hover {
+            opacity: .9;
+            color: #151515;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--glow);
+        }
+
+        .btn-accent:active {
+            transform: scale(.97);
+        }
+
+        .table {
+            --bs-table-bg: transparent;
+            --bs-table-color: var(--text);
+            --bs-table-border-color: var(--border);
+        }
+
+        .table th, .table td { vertical-align: middle; }
+
+        .task-item {
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            transition: padding-left .2s;
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-item:hover {
+            padding-left: 5px;
+        }
+
+        /* CRONÔMETRO */
+
+        .timer {
+            font-size: clamp(42px, 8vw, 70px);
+            font-weight: bold;
+            color: var(--accent);
+            text-align: center;
+            margin: 25px 0;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 20px var(--glow);
+        }
+
+        /* TEMA */
+
+        .theme-button {
+            background: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 9px 13px;
+            transition: .25s;
+        }
+
+        .theme-button:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .message-area { margin-bottom: 20px; }
+
+        hr {
+            opacity: .7;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media(max-width: 800px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+            }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .nav-link { width: auto; margin: 0; }
+            .main { margin-left: 0; padding: 20px; }
+            .brand { margin-bottom: 15px; }
+            .topbar { align-items: flex-start; }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <img id="sipeLogo"
+                 src="{% static 'img/SipeLogoAmarela.png' %}"
+                 data-dark="{% static 'img/SipeLogoAmarela.png' %}"
+                 data-light="{% static 'img/SipeLogoAzul.png' %}"
+                 alt="Logo SIPE">
+
+        </div>
+
+        <nav>
+            <button class="nav-link active" data-section="inicio">
+                <i class="bi bi-grid"></i> Painel
+            </button>
+            <button class="nav-link" data-section="materias">
+                <i class="bi bi-journal-bookmark"></i> Matérias
+            </button>
+            <button class="nav-link" data-section="atividades">
+                <i class="bi bi-list-check"></i> Atividades
+            </button>
+            <button class="nav-link" data-section="cronometro">
+                <i class="bi bi-stopwatch"></i> Cronômetro
+            </button>
+            <button class="nav-link" data-section="perfil">
+                <i class="bi bi-person"></i> Perfil
+            </button>
+        </nav>
+
+        <hr style="border-color:var(--border); margin-top:25px;">
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="nav-link" type="submit">
+                <i class="bi bi-box-arrow-left"></i> Sair
+            </button>
+        </form>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h3 class="page-title mb-1">Seja bem vindo, {{ request.user.first_name|default:request.user.username }}!</h3>
+                <span class="muted">Organize seus estudos.</span>
+            </div>
+            <button class="theme-button" id="themeToggle">
+                <i class="bi bi-sun"></i> Alterar tema
+            </button>
+        </header>
+
+        <div class="message-area">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- PAINEL -->
+        <section id="inicio" class="section active">
+            <h4 class="mb-4">Visão geral</h4>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card-sipe">
+                        <div class="muted">Matérias</div>
+                        <div class="stat-number">{{ total_categorias }}</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card-sipe">
+                        <div class="muted">Atividades</div>
+                        <div class="stat-number">{{ total_tarefas }}</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card-sipe">
+                        <div class="muted">Concluídas</div>
+                        <div class="stat-number">{{ concluidas }}</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card-sipe">
+                        <div class="muted">Pendentes</div>
+                        <div class="stat-number">{{ pendentes }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-sipe">
+                <h5 class="mb-3">Atividades recentes</h5>
+
+                {% for tarefa in tarefas|slice:":6" %}
+                    <div class="task-item">
+                        <div class="d-flex justify-content-between flex-wrap gap-2">
+                            <div>
+                                <strong>{{ tarefa.titulo }}</strong>
+                                <div class="muted small">{{ tarefa.categoria.nome }}</div>
+                            </div>
+                            <span class="badge text-bg-secondary">{{ tarefa.get_status_display }}</span>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="muted mb-0">Você ainda não possui atividades cadastradas.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- MATÉRIAS -->
+        <section id="materias" class="section">
+            <h4 class="mb-4">Minhas matérias</h4>
+
+            <div class="card-sipe mb-4">
+                <h5>Adicionar matéria</h5>
+                <form method="post" action="{% url 'materia_adicionar' %}">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <input class="form-control" name="nome" maxlength="50"
+                                   placeholder="Nome da matéria" required>
+                        </div>
+                        <div class="col-md-5">
+                            <input class="form-control" name="descricao"
+                                   placeholder="Descrição (opcional)">
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-accent w-100">Adicionar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-sipe">
+                <h5 class="mb-3">Matérias cadastradas</h5>
+
+                {% for materia in categorias %}
+                    <div class="task-item">
+                        <form method="post" action="{% url 'materia_editar' materia.pk %}"
+                              class="row g-2 align-items-center">
+                            {% csrf_token %}
+                            <div class="col-md-4">
+                                <input class="form-control" name="nome"
+                                       value="{{ materia.nome }}" required>
+                            </div>
+                            <div class="col-md-5">
+                                <input class="form-control" name="descricao"
+                                       value="{{ materia.descricao|default:'' }}"
+                                       placeholder="Descrição">
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-outline-info w-100">Salvar</button>
+                            </div>
+                            <div class="col-md-1">
+                                <button form="excluir-materia-{{ materia.pk }}"
+                                        class="btn btn-outline-danger w-100"
+                                        title="Excluir">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </form>
+
+                        <form id="excluir-materia-{{ materia.pk }}" method="post"
+                              action="{% url 'materia_excluir' materia.pk %}">
+                            {% csrf_token %}
+                        </form>
+                    </div>
+                {% empty %}
+                    <p class="muted">Nenhuma matéria cadastrada ainda.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- ATIVIDADES -->
+        <section id="atividades" class="section">
+            <h4 class="mb-4">Minhas atividades</h4>
+
+            <div class="card-sipe mb-4">
+                <h5>Adicionar atividade</h5>
+
+                <form method="post" action="{% url 'tarefa_adicionar' %}">
+                    {% csrf_token %}
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input class="form-control" name="titulo"
+                                   placeholder="Título da atividade" required>
+                        </div>
+                        <div class="col-md-6">
+                            <select class="form-select" name="categoria" required>
+                                <option value="">Selecione uma matéria</option>
+                                {% for materia in categorias %}
+                                    <option value="{{ materia.pk }}">{{ materia.nome }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-12">
+                            <textarea class="form-control" name="descricao"
+                                      placeholder="Descrição (opcional)" rows="2"></textarea>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="muted mb-1">Prazo</label>
+                            <input type="date" class="form-control" name="prazo">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="muted mb-1">Prioridade</label>
+                            <select class="form-select" name="prioridade">
+                                <option value="B">Baixa</option>
+                                <option value="M" selected>Média</option>
+                                <option value="A">Alta</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="muted mb-1">Status</label>
+                            <select class="form-select" name="status">
+                                <option value="P">Pendente</option>
+                                <option value="EA">Em andamento</option>
+                                <option value="C">Concluída</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <button class="btn btn-accent">Adicionar atividade</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-sipe">
+                <h5 class="mb-3">Atividades cadastradas</h5>
+
+                {% for tarefa in tarefas %}
+                    <div class="task-item">
+                        <form method="post" action="{% url 'tarefa_editar' tarefa.pk %}">
+                            {% csrf_token %}
+                            <div class="row g-2">
+                                <div class="col-md-4">
+                                    <input class="form-control" name="titulo"
+                                           value="{{ tarefa.titulo }}" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select" name="categoria">
+                                        {% for materia in categorias %}
+                                            <option value="{{ materia.pk }}"
+                                                {% if materia.pk == tarefa.categoria_id %}selected{% endif %}>
+                                                {{ materia.nome }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="date" class="form-control" name="prazo"
+                                           value="{{ tarefa.prazo|date:'Y-m-d' }}">
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select" name="status">
+                                        <option value="P" {% if tarefa.status == "P" %}selected{% endif %}>Pendente</option>
+                                        <option value="EA" {% if tarefa.status == "EA" %}selected{% endif %}>Em andamento</option>
+                                        <option value="C" {% if tarefa.status == "C" %}selected{% endif %}>Concluída</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <input class="form-control" name="descricao"
+                                           value="{{ tarefa.descricao|default:'' }}"
+                                           placeholder="Descrição">
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select" name="prioridade">
+                                        <option value="B" {% if tarefa.prioridade == "B" %}selected{% endif %}>Baixa</option>
+                                        <option value="M" {% if tarefa.prioridade == "M" %}selected{% endif %}>Média</option>
+                                        <option value="A" {% if tarefa.prioridade == "A" %}selected{% endif %}>Alta</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <button class="btn btn-outline-info w-100">Salvar alterações</button>
+                                </div>
+                                <div class="col-md-2">
+                                    <button form="excluir-tarefa-{{ tarefa.pk }}"
+                                            class="btn btn-outline-danger w-100">
+                                        <i class="bi bi-trash"></i> Excluir
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <form id="excluir-tarefa-{{ tarefa.pk }}" method="post"
+                              action="{% url 'tarefa_excluir' tarefa.pk %}">
+                            {% csrf_token %}
+                        </form>
+                    </div>
+                {% empty %}
+                    <p class="muted">Nenhuma atividade cadastrada.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- CRONÔMETRO -->
+        <section id="cronometro" class="section">
+            <h4 class="mb-4">Cronômetro de estudos</h4>
+
+            <div class="card-sipe text-center">
+                <p class="muted">Selecione a matéria e inicie sua sessão.</p>
+
+                <select class="form-select mx-auto" id="timerMateria" style="max-width:350px">
+                    <option value="">Estudo geral</option>
+                    {% for materia in categorias %}
+                        <option value="{{ materia.pk }}">{{ materia.nome }}</option>
+                    {% endfor %}
+                </select>
+
+                <div class="timer" id="timer">00:00:00</div>
+
+                <div class="d-flex justify-content-center gap-2 flex-wrap">
+                    <button class="btn btn-accent" id="startTimer">
+                        <i class="bi bi-play-fill"></i> Iniciar
+                    </button>
+                    <button class="btn btn-outline-secondary" id="pauseTimer">
+                        <i class="bi bi-pause-fill"></i> Pausar
+                    </button>
+                    <button class="btn btn-outline-danger" id="resetTimer">
+                        <i class="bi bi-stop-fill"></i> Zerar
+                    </button>
+                    <button class="btn btn-outline-success" id="saveTimer">
+                        <i class="bi bi-save"></i> Salvar sessão
+                    </button>
+                </div>
+
+                <p class="muted small mt-3" id="timerMessage">
+                    O tempo será salvo no banco quando você clicar em Salvar sessão.
+                </p>
+
+                <form id="timerForm" method="post" action="{% url 'sessao_adicionar' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="duracao_segundos" id="durationInput">
+                    <input type="hidden" name="categoria" id="categoryInput">
+                </form>
+            </div>
+
+            <div class="card-sipe mt-4">
+                <h5>Últimas sessões</h5>
+                {% for sessao in sessoes %}
+                    <div class="task-item d-flex justify-content-between flex-wrap">
+                        <span>
+                            {{ sessao.categoria.nome|default:"Estudo geral" }}
+                            <span class="muted small"> — {{ sessao.criada_em|date:"d/m/Y H:i" }}</span>
+                        </span>
+                        <strong>
+                            {% widthratio sessao.duracao_segundos 60 1 %} min
+                        </strong>
+                    </div>
+                {% empty %}
+                    <p class="muted">Nenhuma sessão salva ainda.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- PERFIL -->
+        <section id="perfil" class="section">
+            <h4 class="mb-4">Meu perfil</h4>
+            <div class="card-sipe">
+                <h5>Informações da conta</h5>
+                <p class="muted mb-1">Nome</p>
+                <h6>{{ request.user.first_name|default:"Não informado" }}</h6>
+
+                <p class="muted mb-1 mt-3">E-mail</p>
+                <h6>{{ request.user.email }}</h6>
+
+                <p class="muted mb-1 mt-3">Usuário</p>
+                <h6>{{ request.user.username }}</h6>
+
+                <p class="muted mb-1 mt-3">Conta criada em</p>
+                <h6>{{ request.user.date_joined|date:"d/m/Y" }}</h6>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // TEMA
+        const body = document.body;
+        const themeButton = document.getElementById("themeToggle");
+        const sipeLogo = document.getElementById("sipeLogo");
+
+        function aplicarTema(tema) {
+            body.classList.toggle("light", tema === "light");
+
+            localStorage.setItem("sipe-tema", tema);
+
+            themeButton.innerHTML = tema === "light"
+                ? '<i class="bi bi-moon"></i> Tema escuro'
+                : '<i class="bi bi-sun"></i> Tema claro';
+
+            // Alterna automaticamente a logo
+            sipeLogo.src = tema === "light"
+                ? sipeLogo.dataset.light
+                : sipeLogo.dataset.dark;
+        }
+
+        aplicarTema(localStorage.getItem("sipe-tema") || "dark");
+
+        themeButton.addEventListener("click", () => {
+            aplicarTema(body.classList.contains("light") ? "dark" : "light");
+        });
+
+        // NAVEGAÇÃO ENTRE ABAS
+        const navButtons = document.querySelectorAll(".nav-link[data-section]");
+        const sections = document.querySelectorAll(".section");
+
+        navButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                navButtons.forEach(item => item.classList.remove("active"));
+                sections.forEach(section => section.classList.remove("active"));
+
+                button.classList.add("active");
+                document.getElementById(button.dataset.section).classList.add("active");
+            });
+        });
+
+        // CRONÔMETRO
+        let elapsed = 0;
+        let running = false;
+        let startedAt = null;
+        let interval = null;
+
+        const timerDisplay = document.getElementById("timer");
+
+        function totalSeconds() {
+            return elapsed + (running
+                ? Math.floor((Date.now() - startedAt) / 1000)
+                : 0);
+        }
+
+        function formatTime(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = seconds % 60;
+
+            return [h, m, s].map(n => String(n).padStart(2, "0")).join(":");
+        }
+
+        function updateTimer() {
+            timerDisplay.textContent = formatTime(totalSeconds());
+        }
+
+        document.getElementById("startTimer").addEventListener("click", () => {
+            if (running) return;
+
+            running = true;
+            startedAt = Date.now();
+            interval = setInterval(updateTimer, 250);
+            updateTimer();
+        });
+
+        document.getElementById("pauseTimer").addEventListener("click", () => {
+            if (!running) return;
+
+            elapsed = totalSeconds();
+            running = false;
+            clearInterval(interval);
+            updateTimer();
+        });
+
+        document.getElementById("resetTimer").addEventListener("click", () => {
+            elapsed = 0;
+            running = false;
+            clearInterval(interval);
+            updateTimer();
+
+            document.getElementById("timerMessage").textContent =
+                "Cronômetro zerado.";
+        });
+
+        document.getElementById("saveTimer").addEventListener("click", () => {
+            const duration = totalSeconds();
+
+            if (duration <= 0) {
+                document.getElementById("timerMessage").textContent =
+                    "Inicie o cronômetro antes de salvar.";
+                return;
+            }
+
+            elapsed = duration;
+            running = false;
+            clearInterval(interval);
+
+            document.getElementById("durationInput").value = duration;
+            document.getElementById("categoryInput").value =
+                document.getElementById("timerMateria").value;
+
+            document.getElementById("timerForm").submit();
+        });
+    </script>
+</body>
+</html>

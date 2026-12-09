@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if eh_administrador %}Pedidos{% elif eh_entregador %}Minhas Entregas{% else %}Meus Pedidos{% endif %}{% endblock %}
+
+{% block content %}
+<div class="pagina-container pagina-pedidos">
+
+{% if eh_cliente %}
+    <h1 class="titulo-secao">Escolha seus Produtos</h1>
+
+    <form method="POST" id="form-pedido">
+        {% csrf_token %}
+        <div class="cards-grid">
+            {% for produto in produtos %}
+            <div class="card-produto">
+                <div>
+                    <div class="card-icone">
+                        {% if "Água" in produto.nome or "água" in produto.nome %}💧{% else %}🔥{% endif %}
+                    </div>
+                    <h2 class="card-titulo">{{ produto.nome }}</h2>
+                    <p class="card-desc">{{ produto.descricao }}</p>
+                </div>
+                <div>
+                    <div class="card-preco">R$ {{ produto.preco }}</div>
+                    <div class="controle-qtd">
+                        <button type="button" class="btn-qtd" data-alvo="qtd_{{ produto.id }}" data-delta="-1" aria-label="Diminuir quantidade de {{ produto.nome }}">-</button>
+                        <input type="number" id="qtd_{{ produto.id }}" name="qtd_{{ produto.id }}" min="0" max="{{ quantidade_maxima }}" value="0" class="qtd-input" data-preco="{{ produto.preco|stringformat:'.2f' }}" aria-label="Quantidade de {{ produto.nome }}" readonly>
+                        <button type="button" class="btn-qtd" data-alvo="qtd_{{ produto.id }}" data-delta="1" aria-label="Aumentar quantidade de {{ produto.nome }}">+</button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+                <p class="texto-vazio">Nenhum produto disponível no momento.</p>
+            {% endfor %}
+        </div>
+
+        <div class="box-checkout">
+            <h2 class="subtitulo-secao">Entrega e Pagamento</h2>
+            <div class="form-grid">
+                <div class="campo-grupo">
+                    <label for="endereco">Endereço Completo de Entrega</label>
+                    <input type="text" id="endereco" name="endereco" required minlength="5" maxlength="255" placeholder="Ex: Rua das Flores, 120 - Centro">
+                </div>
+                <div class="campo-grupo">
+                    <label for="forma_pagamento">Forma de Pagamento</label>
+                    <select name="forma_pagamento" id="forma_pagamento">
+                        <option value="PIX">PIX (Chave Celular)</option>
+                        <option value="CARTAO">Cartão de Crédito / Débito (Maquininha)</option>
+                        <option value="DINHEIRO">Dinheiro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="campo-pix" class="box-pix">
+                <div>
+                    <strong>Chave PIX (Celular - Fernando):</strong>
+                    <span id="chave-pix-texto" class="chave-pix">84991370108</span>
+                    <small>Você pode pagar agora ou mostrar o comprovante ao entregador.</small>
+                </div>
+                <button type="button" class="btn-copiar">📋 Copiar Chave PIX</button>
+            </div>
+
+            <div class="campo-grupo campo-troco" id="campo-troco" style="display:none;">
+                <label for="troco_para">Precisa de troco para quanto? (R$)</label>
+                <input type="number" step="0.01" min="0.01" max="999999.99" name="troco_para" id="troco_para" placeholder="Ex: 150.00">
+            </div>
+
+            <div class="rodape-checkout">
+                <div class="total-box">Total do Pedido: <span>R$ <span id="total-pedido">0,00</span></span></div>
+                <button type="submit" class="btn-finalizar">Finalizar Pedido ✓</button>
+            </div>
+        </div>
+    </form>
+
+    <h2 class="titulo-secao">Acompanhamento de Pedidos</h2>
+    <div class="lista-pedidos">
+        {% for pedido in pedidos %}
+            {% include 'pedidos/_card_pedido.html' %}
+        {% empty %}
+            <p class="texto-vazio">Nenhum pedido registrado ainda.</p>
+        {% endfor %}
+    </div>
+
+{% elif eh_entregador %}
+    <h1 class="titulo-secao">Minhas Entregas</h1>
+
+    <h2 class="subtitulo-secao">Em andamento</h2>
+    <div class="lista-pedidos">
+        {% for pedido in em_andamento %}
+            {% include 'pedidos/_card_pedido.html' %}
+        {% empty %}
+            <p class="texto-vazio">Você não tem entregas pendentes no momento.</p>
+        {% endfor %}
+    </div>
+
+    {% if concluidos %}
+    <h2 class="subtitulo-secao">Concluídas e canceladas</h2>
+    <div class="lista-pedidos">
+        {% for pedido in concluidos %}
+            {% include 'pedidos/_card_pedido.html' %}
+        {% endfor %}
+    </div>
+    {% endif %}
+
+{% else %}
+    <h1 class="titulo-secao">Pedidos Recebidos</h1>
+
+    <div class="resumo-entregadores" aria-label="Entregas em aberto por entregador">
+        {% for e in entregadores %}
+            <a class="chip-entregador" href="?entregador={{ e.id }}">🚚 {{ e.first_name|default:e.username }}: <strong>{{ e.em_aberto }}</strong> em aberto</a>
+        {% empty %}
+            <span class="texto-vazio">Nenhum entregador cadastrado. <a href="{% url 'usuario_novo' %}">Cadastre um entregador</a> para atribuir pedidos.</span>
+        {% endfor %}
+    </div>
+
+    <form method="get" class="filtros">
+        <div>
+            <label for="filtro-status">Status</label>
+            <select name="status" id="filtro-status">
+                <option value="">Todos</option>
+                {% for valor, rotulo in status_choices %}
+                    <option value="{{ valor }}" {% if status_filtro == valor %}selected{% endif %}>{{ rotulo }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="filtro-entregador">Entregador</label>
+            <select name="entregador" id="filtro-entregador">
+                <option value="">Todos</option>
+                <option value="sem" {% if entregador_filtro == 'sem' %}selected{% endif %}>Sem entregador</option>
+                {% for e in entregadores %}
+                    <option value="{{ e.id }}" {% if entregador_filtro == e.id|stringformat:'d' %}selected{% endif %}>{{ e.first_name|default:e.username }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn-acao">Filtrar</button>
+        <a href="{% url 'pedidos' %}" class="btn-secundario">Limpar</a>
+    </form>
+
+    <div class="lista-pedidos">
+        {% for pedido in pedidos %}
+            {% include 'pedidos/_card_pedido.html' %}
+        {% empty %}
+            <p class="texto-vazio">Nenhum pedido encontrado.</p>
+        {% endfor %}
+    </div>
+{% endif %}
+
+</div>
+{% endblock %}

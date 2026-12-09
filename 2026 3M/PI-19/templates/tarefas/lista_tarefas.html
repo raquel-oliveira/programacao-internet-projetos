@@ -1,0 +1,170 @@
+{% extends 'tarefas/base_tarefas.html' %}
+
+{% block title %}Minhas Tarefas - Gerenciador de Tarefas{% endblock %}
+
+{% block content %}
+
+<!-- Cards de resumo -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-subtitle mb-1 text-white-50">Total</h6>
+                    <h2 class="card-title mb-0" id="contador-total">{{ contadores.total }}</h2>
+                </div>
+                <i class="bi bi-clipboard-check fs-1"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-subtitle mb-1 text-white-50">Pendentes</h6>
+                    <h2 class="card-title mb-0" id="contador-pendentes">{{ contadores.pendentes }}</h2>
+                </div>
+                <i class="bi bi-clock-history fs-1"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-subtitle mb-1 text-white-50">Em Andamento</h6>
+                    <h2 class="card-title mb-0" id="contador-andamento">{{ contadores.andamento }}</h2>
+                </div>
+                <i class="bi bi-arrow-repeat fs-1"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-subtitle mb-1 text-white-50">Concluidas</h6>
+                    <h2 class="card-title mb-0" id="contador-concluidas">{{ contadores.concluidas }}</h2>
+                </div>
+                <i class="bi bi-check2-circle fs-1"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Barra de acoes -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0"><i class="bi bi-list-task text-primary"></i> Minhas Tarefas</h4>
+    <div class="d-flex gap-2">
+        <div class="input-group input-group-sm" style="width: 250px;">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input type="text" class="form-control" id="buscaTarefa" placeholder="Buscar tarefa...">
+            <button class="btn btn-outline-secondary d-none" type="button" id="btnLimparBusca" onclick="limparBusca()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <a href="{% url 'form_tarefa' %}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-lg"></i> Nova Tarefa
+        </a>
+    </div>
+</div>
+
+<!-- Tabela de tarefas -->
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle" id="tabelaTarefas">
+            <thead class="table-light">
+                <tr>
+                    <th width="40">#</th>
+                    <th>Titulo</th>
+                    <th>Categoria</th>
+                    <th>Prazo</th>
+                    <th>Status</th>
+                    <th>Prioridade</th>
+                    <th width="150" class="text-center">Acoes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tarefa in tarefas %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ tarefa.titulo }}</td>
+                    <td><span class="badge bg-secondary"><i class="bi bi-tag"></i> {{ tarefa.categoria.nome }}</span></td>
+                    <td>{{ tarefa.prazo|date:"d/m/Y" }}</td>
+                    <td>
+                        {% if tarefa.status == 'C' %}
+                            <span class="badge bg-success">{{ tarefa.get_status_display }}</span>
+                        {% elif tarefa.status == 'EA' %}
+                            <span class="badge bg-info text-dark">{{ tarefa.get_status_display }}</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">{{ tarefa.get_status_display }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if tarefa.prioridade == 'A' %}
+                            <span class="badge text-bg-danger">{{ tarefa.get_prioridade_display }}</span>
+                        {% elif tarefa.prioridade == 'M' %}
+                            <span class="badge text-bg-secondary">{{ tarefa.get_prioridade_display }}</span>
+                        {% else %}
+                            <span class="badge text-bg-light border">{{ tarefa.get_prioridade_display }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        <form method="POST" action="{% url 'alterar_status' tarefa.pk %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-success btn-sm" title="Avançar status">
+                                <i class="bi bi-check2-circle"></i>
+                            </button>
+                        </form>
+                        <a href="{% url 'editar_tarefa' tarefa.pk %}" class="btn btn-outline-primary btn-sm" title="Editar">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <button type="button" class="btn btn-outline-danger btn-sm" title="Excluir"
+                                data-url="{% url 'excluir_tarefa' tarefa.pk %}"
+                                data-titulo="{{ tarefa.titulo }}"
+                                onclick="confirmarExclusao(this.dataset.url, this.dataset.titulo)">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">
+                        Nenhuma tarefa cadastrada. <a href="{% url 'form_tarefa' %}">Crie a primeira!</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Mensagem quando a busca nao encontra resultados -->
+<div id="semResultados" class="text-center py-4 d-none">
+    <i class="bi bi-inbox fs-1 text-muted"></i>
+    <p class="text-muted mt-2">Nenhuma tarefa encontrada.</p>
+</div>
+
+<!-- Modal de confirmacao de exclusao -->
+<div class="modal fade" id="modalConfirmarExclusao" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Excluir tarefa</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="corpoModalExclusao"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <form method="POST" id="formExclusao" action="">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Excluir
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

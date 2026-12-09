@@ -1,0 +1,196 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Tarefa - Gerenciador de Tarefas</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'listatarefa' %}">
+                <span class="fw-bold">Gerenciador de Tarefas</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'listatarefa' %}">
+                            <i class="bi bi-list-task"></i> Tarefas
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'criartarefa' %}">
+                            <i class="bi bi-plus-circle"></i> Nova Tarefa
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-tags"></i> Categorias
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> {{ user.username }}
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-person"></i> Meu Perfil
+                                </a>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li>
+                                <a class="dropdown-item text-danger" href="#">
+                                    <i class="bi bi-box-arrow-right"></i> Sair
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+
+                <!-- Breadcrumb -->
+                <nav aria-label="breadcrumb" class="mb-3">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'listatarefa' %}" class="text-decoration-none">
+                                <i class="bi bi-house-door"></i> Tarefas
+                            </a>
+                        </li>
+
+                        <li class="breadcrumb-item active" aria-current="page">
+                            Editar Tarefa
+                        </li>
+                    </ol>
+                </nav>
+
+                <!-- Card do Formulário -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-pencil-square"></i> Editar Tarefa
+                        </h5>
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <!-- Formulário -->
+                        <form method="POST">
+                            {% csrf_token %}
+                        
+                            <label>Título</label>
+                            <input type="text" name="titulo" value="{{ tarefa.titulo }}" class="form-control">
+                        
+                            <label>Descrição</label>
+                            <textarea name="descricao" class="form-control">{{ tarefa.descricao }}</textarea>
+                        
+                            <label>Categoria</label>
+                            <select name="categoria" class="form-select">
+                                <option value="">Sem categoria</option>
+                        
+                                {% for categoria in categorias %}
+                                    <option value="{{ categoria.nome }}"
+                                        {% if tarefa.categoria_id == categoria.id %}selected{% endif %}>
+                                        {{ categoria.nome }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        
+                            <label>Status</label>
+                            <select name="status" class="form-select">
+                                <option value="pendente" {% if not tarefa.concluida %}selected{% endif %}>
+                                    Pendente
+                                </option>
+                        
+                                <option value="concluida" {% if tarefa.concluida %}selected{% endif %}>
+                                    Concluída
+                                </option>
+                            </select>
+                        
+                            <label>Data de criação</label>
+                            <input type="text"
+                                   value="{{ tarefa.criada_em|date:'d/m/Y H:i' }}"
+                                   class="form-control"
+                                   readonly>
+                        
+                            <button type="submit" class="btn btn-primary mt-3">Salvar alterações</button>
+                        </form>
+
+                    </div>
+                </div>
+
+                <!-- Card informativo -->
+                <div class="card border-info mt-3">
+                    <div class="card-body">
+                        <h6 class="card-title text-info">
+                            <i class="bi bi-info-circle"></i> Observações
+                        </h6>
+
+                        <ul class="small text-muted mb-0">
+                            <li>Os campos apresentam as informações atuais da tarefa.</li>
+                            <li>Você pode alterar os dados e salvar as modificações.</li>
+                            <li>As alterações serão enviadas ao Django pelo método <strong>POST</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white-50 py-3 mt-auto">
+        <div class="container text-center">
+            <small>
+                Sistema de Gerenciamento de Tarefas - Projeto Didático 2026<br>
+                <i class="bi bi-github"></i> Desenvolvido com Django + Bootstrap
+            </small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript para validação -->
+    <script>
+        document.getElementById('formTarefa').addEventListener('submit', function (e) {
+            const titulo = document.getElementById('titulo').value.trim();
+
+            if (titulo.length < 3) {
+                e.preventDefault();
+                alert('O título deve ter pelo menos 3 caracteres.');
+                document.getElementById('titulo').focus();
+            }
+        });
+    </script>
+
+</body>
+</html>

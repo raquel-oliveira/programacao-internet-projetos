@@ -1,0 +1,21 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Excluir Tarefa
+{% endblock %}
+
+{% block content %}
+
+<h1>Excluir tarefa</h1>
+
+<p>Tem certeza de que deseja excluir a tarefa "{{ tarefa.titulo }}"?</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <button type="submit">Confirmar exclusão</button>
+    <a href="{% url 'lista_tarefas' %}">Cancelar</a>
+</form>
+
+{% endblock %}

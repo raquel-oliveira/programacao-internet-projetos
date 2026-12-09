@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card border-0 shadow-sm p-4">
+    <h3 class="text-center fw-bold mb-3">Selecione seu assento</h3>
+
+    <div class="palco">PALCO</div>
+
+    <div class="row align-items-center">
+        <!-- Grade de Cadeiras (5 fileiras x 6 colunas = 30 cadeiras) -->
+        <div class="col-lg-8 text-center mb-4">
+            <div class="mx-auto" style="max-width: 460px;">
+                {% for cadeira in cadeiras %}
+                    {% if not cadeira.reservada %}
+                        <a href="{% url 'reservar_cadeira' cadeira.id %}" class="cadeira cadeira-livre" title="Reservar {{ cadeira.codigo }}">
+                            {{ cadeira.codigo }}
+                        </a>
+                    {% elif cadeira.usuario == request.user %}
+                        <a href="{% url 'cancelar_reserva' cadeira.id %}" class="cadeira cadeira-minha"
+                           onclick="return confirm('Deseja cancelar sua reserva da cadeira {{ cadeira.codigo }}?')"
+                           title="Sua reserva (clique para cancelar)">
+                            {{ cadeira.codigo }}
+                        </a>
+                    {% else %}
+                        <span class="cadeira cadeira-ocupada" title="Reservado">
+                            {{ cadeira.codigo }}
+                        </span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Legenda -->
+        <div class="col-lg-4 mb-4">
+            <div class="card border-success p-3">
+                <h6 class="fw-bold text-center border-bottom pb-2">Legenda</h6>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-success p-2"> </span> <span>Disponível (Verde)</span>
+                </div>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-danger p-2"> </span> <span>Reservado (Vermelho)</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-white border border-success p-2"> </span> <span>Minha Reserva (Clique p/ cancelar)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resumo da Reserva -->
+    <div class="card bg-light border-0 p-3 mt-2">
+        <h5 class="fw-bold">Resumo da Reserva</h5>
+        <p class="mb-1"><strong>Evento:</strong> {{ evento.titulo }}</p>
+        <p class="mb-1"><strong>Data:</strong> {{ evento.data|date:"d/m/Y" }} às {{ evento.horario|time:"H:i" }}</p>
+        <p class="mb-3">
+            <strong>Assentos Reservados por você:</strong>
+            {% for c in minhas_cadeiras %}
+                <span class="badge bg-success">{{ c.codigo }}</span>
+            {% empty %}
+                <span class="text-muted">Nenhum assento selecionado</span>
+            {% endfor %}
+        </p>
+        <div>
+            <a href="{% url 'lista_eventos' %}" class="btn btn-outline-secondary rounded-pill px-4">Voltar</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
