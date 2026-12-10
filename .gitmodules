@@ -1,51 +1,3 @@
-[submodule "PI-12 FDCA"]
-	path = 2026 3M/PI-12
-	url = https://github.com/Joao-7/FDCA
-[submodule "PI-18"]
-	path = 2026 3M/PI-18
-	url = https://github.com/RoFenix9/Gerenciamento_tarefas_Rodrigo_Kauany.git
-[submodule "27"]
-	path = 2026 3M/PI-27
-	url = https://github.com/hadassa-pixel/PROJETO.PI
-[submodule "PI-13"]
-	path = 2026 3M/PI-13
-	url = https://github.com/marymel16/projeto_napne
-[submodule "PI-14"]
-	path = 2026 3M/PI-14
-	url = https://github.com/andrademarjorie-svg/Projeto-Django
-[submodule "PI-15"]
-	path = 2026 3M/PI-15
-	url = https://github.com/dev0001gui/Gerenciamento-de-tarefas-e-clientes.git
-[submodule "PI-16"]
-	path = 2026 3M/PI-16
-	url = https://github.com/m4nuuu-xv/PI_Django.git
-[submodule "PI-17"]
-	path = 2026 3M/PI-17
-	url = https://github.com/ApenasWyy/SPEProjeto.git
-[submodule "PI-19"]
-	path = 2026 3M/PI-19
-	url = https://github.com/galaxydoido/Projeto-Django-gerenciamento-de-tarefas
-[submodule "PI-20"]
-	path = 2026 3M/PI-20
-	url = https://github.com/Arthur3432/proojeto-leeper.git
-[submodule "PI-21"]
-	path = 2026 3M/PI-21
-	url = https://github.com/abylenef-collab/projetoav.git
-[submodule "PI-22"]
-	path = 2026 3M/PI-22
-	url = https://github.com/Felipegabriel-hue/projeto_controle_financeiro.git
-[submodule "PI-23"]
-	path = 2026 3M/PI-23
-	url = https://github.com/Madu-rsd/Plataforma-de-Gerenciamento-e-Vendas-de-Gas-e-agua.git
-[submodule "PI-25"]
-	path = 2026 3M/PI-25
-	url = https://github.com/L4rt/Projeto_PLANIF
-[submodule "PI-26"]
-	path = 2026 3M/PI-26
-	url = https://github.com/ELIEnais-sudo/projeto_tasks
-[submodule "PI-24"]
-	path = 2026 3M/PI-24
-	url = https://github.com/Heitor-Lisboa/ARCH
 [submodule "PI-01"]
 	path = 2026 4V/PI-01
 	url = https://github.com/JacksonDev-BR/Projeto-AcervosLiterarios
@@ -79,6 +31,3 @@
 [submodule "PI-11"]
 	path = 2026 4V/PI-11
 	url = https://github.com/ericcaetano-crypto/Ecodenuncia.git
-[submodule "2026 3M/PI-27-2"]
-	path = 2026 3M/PI-27-2
-	url = https://github.com/Hadassa-pixel/NUARTE
