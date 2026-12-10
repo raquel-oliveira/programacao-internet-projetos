@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+    {% block content %}
+    <main class="container-sm" id="AdicaoMaquina">
+        <h2>Criar Solicitação</h2>
+        <hr>
+        <form method="POST" action="{% url 'criar_solicitacao'%}">
+            {% csrf_token %}
+
+             <!-- Modelo do computador -->
+            <div class=" mb-3" id="input">
+                <label for="{{form.modelo_computador.id_for_label}}">{{form.modelo_computador.label}}</label>
+                {{form.modelo_computador}}
+                
+                {% for error in form.modelo_computador.errors%}
+                <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+            
+            <!-- Problema -->
+            <div class="mb-3" id="input">
+                <label for="{{ form.problema.id_for_label}}">{{form.problema.label}}</label>
+                {{form.problema}}
+
+                {% for error in form.problema.errors %}
+                <div>{{error}}</div>
+                {% endfor %}
+            </div>
+
+            <!-- Descrição -->
+            <div class="mb-3" id="input">
+                <label for="{{ form.descricao.id_for_label}}">{{form.descricao.label}}</label>
+                {{form.descricao}}
+
+                {% for error in form.descricao.errors %}
+                <div>{{error}}</div>
+                {% endfor %}
+            </div>
+
+            <div class="d-grid gap-2 col-6 mx-auto">
+                <button type="submit">Criar solicitação de reparo</button>
+                <a href="{% url 'inicio'%}">Cancelar criação da solicitação</a>
+            </div>
+        </form>
+    </main>
+    {% endblock %}

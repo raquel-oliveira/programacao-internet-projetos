@@ -1,0 +1,63 @@
+
+{%extends 'base.html'%}
+{% load static %}
+
+{% block content %}
+<main>
+    <h1>Cadastro de pessoas</h1>
+    <form class="form-cadastro" method='POST' action="{% url 'cadastroM' %}">
+        {% csrf_token %}
+        <div class="inputs-cadastro">
+            <div class="input">
+                <label for="nome">Nome *</label>
+                <input type="text" id="usuario" placeholder="Nome completo" required name="nome">
+            </div>
+            <div class="input">
+                <label for="contato">Telefone</label>
+                <input type="tel" id="contato" placeholder="(00) 00000-0000" name="contato">
+            </div>
+            <div class="input">
+                <label for="data-nascimento">Data de nascimento *</label>
+                <input type="date" id="data-nascimento" required name="dataNascimento">
+            </div>
+            <div class="input">
+                <label for="data-novonasc">Conversão</label>
+                <input type="date" id="data-novonasc" name="conversao">
+            </div>
+            <div class="input">
+                <label for="endereco">Endereço</label>
+                <input type="text" id="endereco" placeholder="Digite o endereço (opcional)" name="endereco">
+            </div>
+            <div class="input">
+                <label for="batismo">Batismo *</label>
+                <select id="batismo" required name="batismo">
+                    <option value="batismo">Sim</option>
+                    <option value="batismo">Não</option>
+                </select>
+            </div>
+            <div class="input">
+                <label for="celula">Célula</label>
+                <select id="celula" name="celula">
+                    <option value="">Sem célula</option>
+                    {% for celula in celulas %}
+                        <option value="{{ celula.pk }}">{{ celula.nome }} {{celula.numero}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="input">
+                <label for="congregacao">Congregação *</label>
+                <select id="congregacao" required name="congregacao">
+                    <option value="congregacao">congregacao x</option>
+                </select>
+            </div>
+            <div class="input">
+                <label for="dataCelula">Data Célula</label>
+                <input type="date" id="dataCelula" name="dataCelula">
+            </div>
+            <div class="submit">
+                 <input type="submit" id="submit" value="Cadastrar Membro">
+            </div>
+        </div>
+    </form>
+</main>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'jogo/base.html' %}
+
+{% block title %}Desempenho — IFQuest{% endblock %}
+
+{% block conteudo %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">SUA EVOLUÇÃO</p>
+    <h2 class="mb-1">Meu desempenho</h2>
+    <p class="text-muted mb-0">Acompanhe suas sessões e resultados.</p>
+  </div>
+  <span class="stat-chip xp">⭐ {{ aluno.pontuacao_total }} XP</span>
+</div>
+
+<div class="summary-card">
+  <div class="performance-summary">
+    <div>
+      <p class="eyebrow">PONTUAÇÃO ACUMULADA</p>
+      <div class="pontuacao">{{ aluno.pontuacao_total }} <span>XP</span></div>
+    </div>
+    <a class="btn btn-primary" href="{% url 'jogo:tabuleiro' %}">Continuar estudando</a>
+  </div>
+</div>
+
+<div class="table-responsive">
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Matéria</th>
+      <th>Data</th>
+      <th>Pontuação</th>
+      <th>Nota</th>
+      <th>Tempo médio</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for sessao in sessoes %}
+      <tr>
+        <td>{{ sessao.disciplina.nome }}</td>
+        <td>{{ sessao.data_inicio|date:"d/m/Y H:i" }}</td>
+        <td>{{ sessao.pontuacao }}</td>
+        <td>{% if sessao.nota is not None %}{{ sessao.nota }}{% else %}—{% endif %}</td>
+        <td>{% if sessao.tempo_medio_resposta %}{{ sessao.tempo_medio_resposta }}s{% else %}—{% endif %}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5">Você ainda não jogou nenhuma missão.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

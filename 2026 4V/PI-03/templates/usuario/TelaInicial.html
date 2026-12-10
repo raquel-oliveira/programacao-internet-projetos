@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content%}
+<main>
+    <h2 class=>Olá, {{ usuario.nome }}</h1>
+    <hr>
+    <h3 class=>Suas solicitações:</h2>
+
+    <div class="quadro_mostrar">
+    {% for s in solicitacoes %}
+        {% if s.removida == False %}
+            <div class="card_mostrar">
+                <h5>Modelo/Marca da máquina: {{ s.modelo_computador }}</h5>
+                <hr>
+                <p>Problema: {{ s.problema }}</p>
+                <p>Descrição: {{ s.descricao }}</p>
+                <p>Data da solicitação: {{ s.data }}</p>
+                
+                <div class="botoes-card">
+                    <!-- Remover solicitação -->
+                    <form method="POST" action="{% url 'remover_solicitacao' s.id %}" onsubmit="return confirm('Remover esta solicitação?');">
+                        {% csrf_token %}
+                        
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Remover</button>
+                    </form>
+                    <!-- Editar solicitação -->
+                    <a href="{% url 'editar_solicitacao' s.id %}">Editar solicitação</a>
+                </div>
+            </div>
+        {% endif %}
+    {% empty %}
+        <p class="text-muted">Você ainda não tem solicitações.</p>
+    {% endfor %}
+    </div>
+</main>
+{% endblock %}

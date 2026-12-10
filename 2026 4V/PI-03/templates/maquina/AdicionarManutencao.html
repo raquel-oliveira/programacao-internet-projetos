@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<main class="container-sm" id="AdicaoMaquina">
+    <form method="POST" action="{% url 'registrar_manutencao' %}">
+        <h2>Registrar Manutenção</h2>
+        <hr>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <!-- Maquina -->
+        <div class="mb-3" id="input">
+            <label for="{{ form.maquina.id_for_label }}">{{ form.maquina.label }}</label>
+            {{ form.maquina }}
+
+            {% if not form.maquina.field.queryset.exists %}
+                <div class="text-danger">
+                    Nenhuma máquina cadastrada. Cadastre uma máquina antes de registrar a manutenção.
+                </div>
+            {% endif %}
+
+            {% for error in form.maquina.errors %}
+                <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Procedimento -->
+        <div class="mb-3" id="input">
+            <label for="{{ form.procedimento.id_for_label }}">{{ form.procedimento.label }}</label>
+            {{ form.procedimento }}
+
+            {% for error in form.procedimento.errors %}
+                <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Data -->
+        <div class="mb-3" id="input">
+            <label for="{{ form.data.id_for_label }}">{{ form.data.label }}</label>
+            {{ form.data }}
+
+            {% for error in form.data.errors %}
+                <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="d-grid gap-2 col-6 mx-auto">
+            <button type="submit">Registrar manutenção da máquina</button>
+            <a href="{% url 'inicio' %}">Cancelar registro da manutenção</a>
+        </div>
+    </form>
+</main>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<main class="container-sm" id="AdicaoMaquina">
+    <h2>Adição da Máquina</h2>
+    <hr>
+    
+    <form  method="POST" action="{% url 'adicionar_maquina'%}">
+        {% csrf_token %}
+        
+
+        <!-- Modelo do computador -->
+        <div class=" mb-3" id="input">
+            <label for="{{form.modelo_computador.id_for_label}}">{{form.modelo_computador.label}}</label>
+            {{form.modelo_computador}}
+            
+            {% for error in form.modelo_computador.errors%}
+            <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Modelo do processador -->
+        <div class=" mb-3" id="input">
+            <label for="{{form.modelo_processador.id_for_label}}">{{form.modelo_processador.label}}</label>
+            {{form.modelo_processador}}
+            
+            {% for error in form.modelo_processador.errors%}
+            <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Defeito -->
+        <div class="mb-3" id="input">
+            <label for="{{form.defeito.id_for_label}}">{{form.defeito.label}}</label>
+            {{form.defeito}}
+            
+            {% for error in form.defeito.errors%}
+            <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <hr>
+        <div class="d-grid gap-2 col-6 mx-auto">
+            <button type="submit">Cadastrar máquina</button>
+            <a href="{% url 'inicio'%}">Cancelar cadastro da máquina</a>
+        </div>
+    </form>
+</main>
+
+{% endblock %}

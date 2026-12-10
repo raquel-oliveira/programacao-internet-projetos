@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content%}
+
+<main>
+    <h2>Máquinas:</h2>
+    <hr>
+    <div class="quadro_mostrar">
+    {% for m in maquinas %}
+        {% if m.removida == False %}
+            <div class="card_mostrar">
+                <h5>{{ m.modelo_computador }}</h5>
+                <p>Usuário: {{ m.usuario.nome }}</p>
+                <p>Modelo/Marca do processador: {{ m.modelo_processador }}</p>
+                <p>Defeito: {{ m.defeito }}</p>
+                <p>Data da entrada: {{ m.data }}</p>
+                <hr>
+                <div class="botoes-card">
+                    <!-- Remover maquina -->
+                    <form method="POST" action="{% url 'remover_maquina' m.id %}" onsubmit="return confirm('Remover esta máquina?');">
+                        {% csrf_token %}
+                        
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Remover</button>
+                    </form>
+                    <!-- Editar maquina -->
+                    <a href="{% url 'editar_maquina' m.id %}">Editar Máquna</a>
+                </div>
+            </div>
+        {% endif %}
+    {% empty %}
+        <p class="text-muted">Não há nenhuma máquina cadastrada ainda.</p>
+    {% endfor %}
+    </div>
+
+</main>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrada de Material - Controle de Estoque</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="{% url 'dashboard' %}">Controle de Estoque</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuTopo" aria-controls="menuTopo" aria-expanded="false" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuTopo">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <span class="nav-link">{{ request.user.username }}</span>
+                    </li>
+                    <li class="nav-item">
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="nav-link text-danger border-0 bg-transparent">Sair</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <aside class="col-lg-2 p-0">
+                <div class="sidebar d-flex flex-column p-3">
+                    <h5 class="text-center text-white mb-4">Menu</h5>
+                    <ul class="nav nav-pills flex-column">
+                        <li class="nav-item mb-2"><a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'estoque' %}" class="nav-link">Consulta de Estoque</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'cadastro_material' %}" class="nav-link">Cadastro de Material</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'entrada_material' %}" class="nav-link active">Entrada de Material</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'retirada_material' %}" class="nav-link">Retirada de Material</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'emprestimo' %}" class="nav-link">Empréstimos</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'devolucao' %}" class="nav-link">Devoluções</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'historico' %}" class="nav-link">Histórico de Movimentações</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'relatorios' %}" class="nav-link">Relatórios</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'usuarios' %}" class="nav-link">Gerenciamento de Usuários</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="col-lg-10 p-4">
+                <div class="mb-4">
+                    <h2 class="fw-bold">Entrada de Material</h2>
+                    <p class="dashboard-descricao">Registre o recebimento de materiais no estoque.</p>
+                </div>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-header bg-white fw-semibold">Dados da entrada</div>
+                    <div class="card-body">
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-8">
+                                    <div class="form-floating">
+                                        <select class="form-select" id="material" name="material" required>
+                                            <option value="" selected disabled>Selecione um material</option>
+                                            {% for material in materiais %}
+                                                <option value="{{ material.id }}">{{ material.nome }} (Atual: {{ material.quantidade }})</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="material">Material</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="quantidade" name="quantidade" placeholder="Quantidade" min="1" step="1" required>
+                                        <label for="quantidade">Quantidade recebida</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control" id="dataEntrada" name="data_entrada" required>
+                                        <label for="dataEntrada">Data da entrada</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="observacao" name="observacao" placeholder="Observação" style="height: 58px"></textarea>
+                                        <label for="observacao">Observação (opcional)</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-roxo px-4">Confirmar entrada</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

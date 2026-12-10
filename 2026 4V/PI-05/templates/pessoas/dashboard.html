@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+{% block content %}
+<main>
+  <div class="conteudo-dashboard">
+    <h1 class="h1-dashboard">Seja bem-vindo ao SAMMIBB</h1>
+    <h5>O <b>Sistema de Análise e Monitoramento de Membros da Igreja Batista Betel</b> é um sistema com o objetivo de criar um banco de dados para igrejas. Se está com dúvida de como utilizar, siga o <b>tutorial abaixo</b>.</h5>
+    <h5>A aba de membros possui duas opções: cadastrar membro e listar membro. Se deseja cadastrar alguém no sistema, clique na aba <b>membros</b> e depois em <b>cadastrar membro</b>, preencha as informações e clique no botão para cadastrar um membro. Para ver os membros cadastrados, clique na aba <b>membros</b> e clique em <b>listar membros</b>.</h5>
+    <h5>A aba de células possui duas opções: cadastrar célula e listar célula. Se deseja cadastrar uma célula nova (matriz) no sistema, clique na aba <b>célula</b> e depois em <b>cadastrar célula</b>. Ative o botão <b>Nova célula</b>, preencha as informações e clique no botão para cadastrar uma célula. Se deseja criar uma célula multiplicada, clique na aba <b>célula</b>, <b>cadastrar célula</b> e selecione a célula que deseja multiplicar. Por fim, preencha as informações e clique no botão. Para ver as células cadastradas, clique na aba <b>células</b> e em <b>listar células</b>.</h5>
+  </div>
+</main>
+{% endblock %}

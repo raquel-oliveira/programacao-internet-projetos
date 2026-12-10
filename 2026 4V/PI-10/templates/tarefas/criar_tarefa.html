@@ -1,0 +1,138 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Conteúdo principal -->
+<main class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8 col-xl-6">
+
+            <div class="card border-0 shadow-sm">
+
+                <!-- Cabeçalho -->
+                <div class="card-header bg-white py-3">
+
+                    <h1 class="h4 mb-0">
+
+                        {% if avaliacao %}
+
+                            <i class="bi bi-pencil-square"></i>
+                            Editar avaliação
+
+                        {% else %}
+
+                            <i class="bi bi-plus-circle"></i>
+                            Criar avaliação
+
+                        {% endif %}
+
+                    </h1>
+
+                </div>
+
+                <!-- Formulário -->
+                <div class="card-body p-4">
+
+                    {% if form.non_field_errors %}
+
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+
+                    {% endif %}
+
+                    <form method="post" novalidate>
+
+                        {% csrf_token %}
+
+                        {% for field in form %}
+
+                            <div class="mb-3">
+
+                                <label class="form-label fw-semibold"
+                                       for="{{ field.id_for_label }}">
+
+                                    {{ field.label }}
+
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.help_text %}
+
+                                    <div class="form-text">
+                                        {{ field.help_text }}
+                                    </div>
+
+                                {% endif %}
+
+                                {% for error in field.errors %}
+
+                                    <div class="invalid-feedback d-block">
+                                        {{ error }}
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endfor %}
+
+                        <!-- Botões -->
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+
+                            {% if avaliacao %}
+
+                                <a href="{% url 'tarefas:detalhar_avaliacao' pk=avaliacao.pk %}"
+                                   class="btn btn-outline-secondary">
+
+                                    Cancelar
+
+                                </a>
+
+                            {% else %}
+
+                                <a href="{% url 'tarefas:listar_tarefa' %}"
+                                   class="btn btn-outline-secondary">
+
+                                    Cancelar
+
+                                </a>
+
+                            {% endif %}
+
+                            <button type="submit" class="btn btn-primary">
+
+                                {% if avaliacao %}
+
+                                    <i class="bi bi-check-lg"></i>
+                                    Salvar alterações
+
+                                {% else %}
+
+                                    <i class="bi bi-plus-lg"></i>
+                                    Criar avaliação
+
+                                {% endif %}
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock %}

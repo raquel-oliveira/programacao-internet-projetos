@@ -1,0 +1,73 @@
+{% load static %} 
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css/style.css'%}">
+    <title>Tela login</title>
+</head>
+<body>
+     <nav class="navbar navbar-expand-sm" id="nav">
+        <div class="container-fluid flex-wrap"> 
+            <a class="navbar-brand fs-2 fw-bold" href="{% url 'inicio'%}">SICAM-LAMAC</a>
+        
+            <div id="navbarNav">
+                <ul class="navbar-nav">
+                    {% if usuario.tipo == 'TI' %}
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'criar_solicitacao'%}">Criar solicitação</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'adicionar_maquina'%}">Adicionar Máquina</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'ver_maquinas'%}">Consultar Máquinas</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'registrar_manutencao'%}">Registrar Manutenção</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'ver_manutencoes'%}">Consultar Manutenção</a>
+                        </li>
+                        <li class="nav-item">
+                            <form method="POST" action="{% url 'logout_usuario' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="nav-link">Sair</button>
+                            </form>
+                        </li>
+                        
+                    {% elif usuario.tipo == 'Cl' %}
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'criar_solicitacao'%}">Criar solicitação</a>
+                        </li>
+                        <li class="nav-item">
+                            <form method="POST" action="{% url 'logout_usuario' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="nav-link">Sair</button>
+                            </form>
+                        </li>
+                    {% endif %}
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Mensagem sucesso -->
+    <div class="sucesso-atualizacao">
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+    {% block content %}
+    {% endblock %}
+
+    <script src="{% static 'js/tempo.js' %}"></script>
+</body>
+</html>

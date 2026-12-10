@@ -1,0 +1,27 @@
+{% extends "jogo/base.html" %}
+{% block title %}{{ missao.titulo }} — IFQuest{% endblock %}
+
+{% block conteudo %}
+<div class="question-card">
+  <div class="question-progress">
+    <div class="question-progress-fill" style="width: {{ percentual }}%;"></div>
+  </div>
+
+  <p style="color: var(--color-text-muted); margin-bottom: 8px;">
+    Questão {{ numero_atual }} de {{ total_questoes }}
+  </p>
+
+  <div class="question-text">{{ questao.enunciado }}</div>
+
+  <form method="post" class="option-list">
+    {% csrf_token %}
+    <button type="submit" name="resposta" value="a" class="option-btn">{{ questao.alternativa_a }}</button>
+    <button type="submit" name="resposta" value="b" class="option-btn">{{ questao.alternativa_b }}</button>
+    <button type="submit" name="resposta" value="c" class="option-btn">{{ questao.alternativa_c }}</button>
+    <button type="submit" name="resposta" value="d" class="option-btn">{{ questao.alternativa_d }}</button>
+    {% if questao.alternativa_e %}
+      <button type="submit" name="resposta" value="e" class="option-btn">{{ questao.alternativa_e }}</button>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

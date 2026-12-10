@@ -1,0 +1,223 @@
+
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}Responder questão | PSAON{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- Cabeçalho -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="bi bi-pencil-square me-2"></i>
+                Responder questão
+            </h2>
+
+            <p class="text-muted mb-0">
+                Leia atentamente o enunciado e registre sua resposta.
+            </p>
+        </div>
+
+        <a href="{% url 'tarefas:detalhar_avaliacao' avaliacao.pk %}"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left me-1"></i>
+            Voltar
+
+        </a>
+
+    </div>
+
+    <!-- Identificação da avaliação -->
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <small class="text-muted">
+                Avaliação
+            </small>
+
+            <h5 class="fw-bold mb-0">
+                {{ avaliacao.titulo }}
+            </h5>
+
+        </div>
+
+    </div>
+
+    <!-- Questão -->
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-header bg-primary text-white py-3">
+
+            <h5 class="mb-0">
+                <i class="bi bi-question-circle me-2"></i>
+                Questão
+            </h5>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">
+                Enunciado
+            </h5>
+
+            <p class="mb-0">
+                {{ questao.enunciado|linebreaksbr }}
+            </p>
+
+            <!-- Alternativas -->
+            {% if questao.alternativas.all %}
+
+                <hr class="my-4">
+
+                <h6 class="fw-bold mb-3">
+                    Selecione uma alternativa:
+                </h6>
+
+                <div class="list-group">
+
+                    {% for alternativa in questao.alternativas.all %}
+
+                        <div class="list-group-item">
+
+                            <div class="d-flex align-items-start gap-2">
+
+                                <i class="bi bi-circle text-primary mt-1"></i>
+
+                                <span>
+                                    {{ alternativa.texto }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Formulário de resposta -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-light py-3">
+
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-chat-square-text me-2"></i>
+                Sua resposta
+            </h5>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <!-- Erros gerais -->
+                {% if form.non_field_errors %}
+
+                    <div class="alert alert-danger">
+
+                        {% for error in form.non_field_errors %}
+                            <p class="mb-0">{{ error }}</p>
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+                <!-- Campos -->
+                {% for field in form %}
+
+                    <div class="mb-4">
+
+                        <label for="{{ field.id_for_label }}"
+                               class="form-label fw-semibold">
+
+                            {{ field.label }}
+
+                            {% if field.field.required %}
+                                <span class="text-danger">*</span>
+                            {% endif %}
+
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+
+                            <div class="form-text">
+                                {{ field.help_text }}
+                            </div>
+
+                        {% endif %}
+
+                        {% for error in field.errors %}
+
+                            <div class="text-danger small mt-1">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+                <!-- Botões -->
+                <div class="d-flex justify-content-end gap-2 flex-wrap">
+
+                    <a href="{% url 'tarefas:detalhar_avaliacao' avaliacao.pk %}"
+                       class="btn btn-outline-secondary">
+
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+
+                        <i class="bi bi-check-circle me-1"></i>
+
+                        {% if resposta %}
+                            Atualizar resposta
+                        {% else %}
+                            Enviar resposta
+                        {% endif %}
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Aviso -->
+    <div class="alert alert-info mt-4">
+
+        <i class="bi bi-info-circle-fill me-2"></i>
+
+        Confira sua resposta antes de enviá-la. As alterações serão
+        registradas no sistema após o envio do formulário.
+
+    </div>
+
+</div>
+
+{% endblock %}

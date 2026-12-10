@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container-sm">
+    <h2>Atualização da Solicitação</h2>
+    <hr>
+    <form method="POST" action="{% url 'editar_solicitacao' solicitacao.id %}">
+        {% csrf_token %}
+
+        <!-- Proprietário -->
+        <div class="mb-3" id="input">
+            <label for="{{ form.proprietario.id_for_label }}">{{ form.proprietario.label }}</label>
+            {{ form.proprietario }}
+
+            {% if not form.proprietario.field.queryset.exists %}
+                <div class="text-danger">
+                    Nenhuma máquina cadastrada. Cadastre uma máquina antes de registrar a manutenção.
+                </div>
+            {% endif %}
+
+            {% for error in form.proprietario.errors %}
+                <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Modelo -->
+        <div class=" mb-3" id="input">
+            <label for="{{form.modelo_maquina.id_for_label}}">{{form.modelo_maquina.label}}</label>
+            {{form.modelo_maquina}}
+            
+            {% for error in form.modelo_maquina.errors%}
+                <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+
+
+        <!-- Problema -->
+        <div class="mb-3" id="input">
+            <label for="{{form.problema.id_for_label}}">{{form.problema.label}}</label>
+            {{form.problema}}
+            
+            {% for error in form.problema.errors%}
+                <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Descricao -->
+        <div class="mb-3" id="input">
+            <label for="{{form.descricao.id_for_label}}">{{form.descricao.label}}</label>
+            {{form.descricao}}
+            
+            {% for error in form.descricao.errors%}
+                <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <hr>
+        <div class="d-grid gap-2 col-6 mx-auto">
+            <button type="submit">Atualizar infomações da Solicitação</button>
+            <a href="{% url 'inicio'%}">Cancelar atualização da Solicitação</a>
+        </div>
+    </form>
+</main>
+{% endblock %}

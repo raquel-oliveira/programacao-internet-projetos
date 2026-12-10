@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main class="main-listagem">
+    <h1>Líderes/Pastores cadastrados</h1>
+    <p><em>Pesquise um líder ou pastor cadastrado pelo nome!</em></p>
+    <form class="d-flex role="search method="POST">
+        {% csrf_token %}
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="pesquisa">
+        <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+    </form>
+    <div class="conjunto-cards">
+        {% for pastor in pastores %}
+            <div class="card" style="width: 18rem;">
+                <div class="card-header"><b>Nome Completo:</b> <br> {{pastor.nome}}</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><b>Data de Nascimento:</b> <br> {{pastor.dataNascimento}}</li>
+                    {% if pastor.conversao %}
+                        <li class="list-group-item"><b>Data de conversão:</b> <br> {{pastor.conversao}}</li>
+                    {% endif %}
+                    {% if pastor.batizado %}
+                        <li class="list-group-item"><b>É batizado:</b> <br> Sim</li>
+                    {% else %}
+                        <li class="list-group-item"><b>É batizado:</b> <br> Não</li>
+                    {% endif %}
+                    <li class="list-group-item"><b>Endereço:</b> <br> {{pastor.endereco}}</li>
+                    <li class="list-group-item"><b>Célula que pertence:</b> <br> {{pastor.celula.nome}} {{pastor.celula.numero}}</li>
+                    {% if pastor.dataCelula %}
+                        <li class="list-group-item"><b>Data que se juntou à célula:</b> <br> {{pastor.dataCelula}}</li>
+                    {% else %}
+                        <li class="list-group-item"><b>Data que se juntou à célula:</b> <br> Nunca</li>
+                    {% endif %}
+                    <li class="list-group-item"><b>Presenças:</b> <br> {{pastor.frequencia}}</li>
+                    <li class="list-group-item"><b>Congregação que pertence:</b> <br> {{pastor.congregacao}}</li>
+                    <li class="list-group-item"><b>Cargo que exerce:</b> <br> Pastor</li>
+                </ul>
+                <div class="botoes-remover-editar">
+                    <a href="#" class="btn btn-primary">Editar</a>
+                    <a href="{% url 'removerLP' %}?pessoa_id={{pastor.id}}&cargo=Pastor" class="btn btn-primary">Remover</a>
+                </div>
+            </div>
+        {% endfor %}
+        {% for lider in lideres %}
+            <div class="card" style="width: 18rem;">
+                <div class="card-header"><b>Nome Completo:</b> <br> {{lider.nome}}</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><b>Data de Nascimento:</b> <br> {{lider.dataNascimento}}</li>
+                    {% if lider.conversao %}
+                        <li class="list-group-item"><b>Data de conversão:</b> <br> {{lider.conversao}}</li>
+                    {% endif %}
+                    {% if lider.batizado %}
+                        <li class="list-group-item"><b>É batizado:</b> <br> Sim</li>
+                    {% else %}
+                        <li class="list-group-item"><b>É batizado:</b> <br> Não</li>
+                    {% endif %}
+                    <li class="list-group-item"><b>Endereço:</b> <br> {{lider.endereco}}</li>
+                    <li class="list-group-item"><b>Célula que pertence:</b> <br> {{lider.celula.nome}} {{lider.celula.numero}}</li>
+                    {% if lider.dataCelula %}
+                        <li class="list-group-item"><b>Data que se juntou à célula:</b> <br> {{lider.dataCelula}}</li>
+                    {% else %}
+                        <li class="list-group-item"><b>Data que se juntou à célula:</b> <br> Nunca</li>
+                    {% endif %}
+                    <li class="list-group-item"><b>Presenças:</b> <br> {{lider.frequencia}}</li>
+                    <li class="list-group-item"><b>Congregação que pertence:</b> <br> {{lider.congregacao}}</li>
+                    <li class="list-group-item"><b>Cargo que exerce:</b> <br> Lider</li>
+                </ul>
+                <div class="botoes-remover-editar">
+                    <a href="#" class="btn btn-primary">Editar</a>
+                    <a href="{% url 'removerLP' %}?pessoa_id={{lider.id}}&cargo=Lider" class="btn btn-primary">Remover</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

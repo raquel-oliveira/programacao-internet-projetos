@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Interativo — IFRN Campus São Gonçalo do Amarante</title>
+  <link rel="stylesheet" href="/css/mapa.css">
+</head>
+<body>
+  <aside class="menu-flutuante" id="menu-flutuante">
+    <div class="menu-cabecalho">
+      <button type="button" class="btn-icone" id="btn-toggle-menu" title="Recolher/Expandir menu">☰</button>
+      <div class="menu-titulo">
+        <strong>IFRN - SGA</strong>
+        <small id="relogio-campus">Campus São Gonçalo</small>
+      </div>
+      <a href="/logout" class="sair">Sair</a>
+    </div>
+
+    <div class="menu-corpo">
+      <div class="usuario-barra">
+        <span>Olá, <strong id="nome-usuario">Usuário</strong></span>
+        <div class="zoom-controles">
+          <button type="button" id="zoom-out" title="Diminuir zoom">-</button>
+          <button type="button" id="zoom-reset" title="Resetar zoom">Ajustar</button>
+          <button type="button" id="zoom-in" title="Aumentar zoom">+</button>
+        </div>
+      </div>
+
+      <div class="legenda">
+        <span><i class="dot" data-estado="livre"></i> Livre</span>
+        <span><i class="dot" data-estado="ocupado"></i> Ocupado</span>
+        <span><i class="dot" data-estado="sem"></i> Info / Planta</span>
+      </div>
+
+      <p class="dica-uso">
+        Passe o mouse sobre um local no mapa para ver o status. Clique para detalhes ou horários.
+      </p>
+
+      <h3 class="titulo-lista">Ambientes do Campus</h3>
+      <ul class="lista" id="lista-locais"></ul>
+    </div>
+  </aside>
+
+  <main class="mapa-viewport" id="mapa-viewport">
+    <div class="mapa-palco" id="mapa-palco">
+      <img id="mapa-img" src="/img/campus.jpg" alt="Mapa do IFRN Campus São Gonçalo do Amarante">
+    </div>
+  </main>
+
+  <dialog id="dlg-local">
+    <div class="dlg-topo">
+      <h2 id="dlg-titulo">Detalhes do Local</h2>
+      <button type="button" id="btn-fechar-dlg" title="Fechar">✕</button>
+    </div>
+    <div class="ficha" id="dlg-corpo"></div>
+  </dialog>
+
+  <script src="/js/mapa.js"></script>
+</body>
+</html>

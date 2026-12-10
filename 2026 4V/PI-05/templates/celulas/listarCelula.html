@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main class="main-listagem">
+    <h1>Células cadastradas</h1>
+    <p><em>Pesquise uma célula cadastrada pelo nome!</em></p>
+    <form class="d-flex role="search method="POST">
+        {% csrf_token %}
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="pesquisa">
+        <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+    </form>
+    <div class="conjunto-cards">
+        {% for celula in celulas %}
+            <div class="card" style="width: 18rem;">
+                <div class="card-header"><b>Nome da célula:</b> <br> {{celula.nome}} {{celula.numero}}</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><b>Líder da céula:</b> <br> {{celula.lider.nome}}</li>
+                    <li class="list-group-item"><b>Endereço:</b> <br> {{celula.endereco}}</li>
+                </ul>
+                <div class="botoes-remover-editar">
+                    <a href="#" class="btn btn-primary">Editar</a>
+                    <a href="{% url 'removerC' %}?celula={{celula.id}}" class="btn btn-primary">Remover</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

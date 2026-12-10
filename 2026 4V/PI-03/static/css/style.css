@@ -1,0 +1,133 @@
+/* #bbdde3 */
+/* #dce8e5 */
+/* #f5f1e8 */
+/* #657789 */
+/* #18263a */
+
+body{
+    background-color: #18263a;
+}   
+#nav {
+    background-color: #f5f1e8;
+}
+#titulo {
+    margin: 7px;
+    border: 2px solid #5a6b8c;
+    border-radius: 5px;
+    background-color: #f2f4f3;
+}
+h1, h2 {
+    color: #18263a;
+    border-radius: 5px;
+    margin: 10px 3px 2px 3px;
+    padding: 10px 20px 0px 20px;
+    background-color: 0;
+    font-family: "Merriweather", serif;
+    font-style: italic;         
+}
+
+main {
+    background-color: #f5f1e8;
+    margin: 20px auto;
+    padding: 5px;
+    width: 90%;
+    border: 2px solid #5a6b8c;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0px 0px 8px #ffffff;
+}
+.erro-login, .sucesso-atualizacao {
+    min-height: 3rem;
+    margin-bottom: 0.5rem;
+    position: fixed;
+    top: 10px;                      /* Cola no topo da tela */
+    left: 50%;                      /* Move o início do elemento para o meio da tela */
+    transform: translateX(-50%);    /* Puxa metade da largura dele para trás, centralizando */
+    z-index: 1000;                  /* Garante que fique por cima de outros conteúdos */
+}
+.quadro_mostrar {
+    /* background-color: #f28d52; */
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.card_mostrar {
+    background-color: #dce8e5;
+    padding: 12px;
+    border: black 2px solid;
+    border-radius: 5px;
+    width: 45%;
+    box-shadow: 3px 3px 12px #141115;
+}
+.botoes-card {
+    display: flex;
+    gap: 5px;
+}
+/* .card_solicitacao > *{
+    border: #5a6b8c 1px solid;
+    border-radius: 5px;
+    min-width: 40%;
+} */
+label {
+    color: #18263a;
+    font-weight: 600;
+    padding-left: 10px;
+}
+#input {
+    padding: 1px;
+    background-color: #dce8e5;
+    border: 1px solid #141115;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column; 
+}
+button[type="submit"], a {
+    display: inline-block;
+    vertical-align: middle; /* Alinha os dois pelo centro vertical */
+    padding: 5px;
+    background-color: #18263a;
+    border-radius: 5px;
+    color: #bdd9f2;
+    font-size: 20px;
+    text-decoration: none;
+    text-align: center;
+    align-content: center;
+    height: 60px;
+    
+} 
+button[type="submit"]:hover, a:hover, #nav .nav-link:hover, #nav .navbar-brand:hover  {
+    border-radius: 5px;
+    color: #18263a;
+    /* border: 2px solid #18263a; */
+    background-color: #bbdde3;
+}
+hr {
+    border: none;
+    border-top: 2px dashed #999;
+    margin: 0px 0px;
+}
+#navbar {
+    display: flex;
+    gap: 50px;
+    /* align-items: end; */
+    padding: 5px;
+    margin: 5px;
+    
+}
+#nav .nav-link, #nav .navbar-brand { /* Botões no Nav*/
+    color: #f5f1e8;
+    background-color: #18263a;
+}
+#nav .navbar-brand {
+    font-style: italic;
+    padding: 10px;
+    height: 80px;
+}
+#nav .nav-link {
+    margin: 7px;
+    height: 60px;
+}

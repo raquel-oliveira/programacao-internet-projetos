@@ -1,0 +1,247 @@
+/* Medidas universais */
+* {
+    box-sizing: border-box;
+}
+
+h1{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: black;
+    margin-bottom: 5px;
+}
+
+p{
+    text-align: center;
+}
+
+main{
+    background-image: linear-gradient(to bottom, #ffffff, #f0f2f5);
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    flex-wrap: wrap;
+    padding: 4%;
+}
+
+/*Tela de login*/
+.body-login{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    flex-wrap: wrap;
+    padding: 8%;
+    
+}
+
+.inputs-login{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.img-login{
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto 20px auto;
+}
+
+.img-login img{
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.form-login {
+    max-width: 386px;
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: 50%;
+    width: 100%;
+}
+
+input, select {
+    border-radius: 8px;
+    border: 1px solid black;
+    font-size: 18px;
+    padding: 5px 5px;
+    width: 100%;
+    background-color: white;
+    color: black;
+}
+
+.submit{
+    padding-top: 10px;
+    padding-bottom: 5px;
+    width: 90%;
+}
+
+.input{
+    width: 90%;
+}
+
+#submit{
+    cursor: pointer;
+    background-image: linear-gradient(rgb(255, 193, 78), rgb(255, 57, 57));
+    border-radius: 20px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    font-size: 20px;
+    padding-top: 5px;
+    color: black;
+}
+
+/*Tela de Cadastro*/
+
+.inputs-cadastro{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.form-cadastro {
+    background-image: linear-gradient(to bottom, #ffffff, #f0f2f5);
+    max-width: 386px;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    height: 50%;
+    width: 100%;
+}
+
+.form-check.form-switch {
+    display: flex;
+    align-items: center;
+    width: 90%;
+    padding-left: 2.5em;
+    margin-bottom: 15px;
+    position: relative;
+    gap: 10px;
+}
+
+/*Tela de listagem*/
+.main-listagem{
+    background-image: linear-gradient(to bottom, #ffffff, #f0f2f5);
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    padding: 2%; 
+    padding-right: 5%;  
+}
+
+.conjunto-cards{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    padding-top: 2%;
+}
+
+.botoes-remover-editar {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    padding: 15px;
+    background-color: #fff;
+    border-bottom-left-radius: calc(0.375rem - 1px);
+    border-bottom-right-radius: calc(0.375rem - 1px);
+}
+
+.botoes-remover-editar .btn {
+    flex: 1;
+    border: 1px solid black !important;
+    font-weight: 500;
+}
+
+/* Navbar */
+.navbar {
+    width: 100%;
+    background-image: linear-gradient(rgb(255, 57, 57), rgb(255, 193, 78)) !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding-top: 12.5px;
+    padding-bottom: 12.5px;
+}
+
+.navbar .nav-item{
+    padding-left: 25px;
+    padding-right: 25px;
+    font-size: 18px;
+}
+
+.dropdown-menu .dropdown-item{
+    font-size: 17px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+    color: black !important;
+    font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+    color: white !important;
+}
+
+.dropdown-menu {
+    border: 2px solid #1f2937 !important;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* footer */
+.footer-custom {
+    width: 100%;
+    background-color: #1C1917;
+    color: #ffffff !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: auto;
+}
+
+.footer-custom p {
+    color: #ffffff !important;
+    font-weight: 400;
+    font-size: 15px;
+}
+
+/* dashboard */
+.conteudo-dashboard{
+    max-width: 750px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.h1-dashboard{
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.conteudo-dashboard h5{
+    text-align: justify ;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}

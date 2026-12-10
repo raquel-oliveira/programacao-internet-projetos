@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Turma | Agenda Online</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f3f7f4; color: #25352b; }
+        header { background: #176b3b; color: white; padding: 22px max(20px, calc((100% - 700px) / 2)); }
+        header h1 { margin: 0; font-size: 24px; }
+        header p { margin: 6px 0 0; color: #e0f1e5; }
+        main { max-width: 700px; margin: 32px auto; padding: 0 20px; }
+        .card { background: white; padding: 26px; border: 1px solid #d8e7dc; border-radius: 10px; }
+        .campo { margin-bottom: 16px; }
+        label { display: block; font-weight: bold; margin-bottom: 6px; }
+        input, textarea { width: 100%; padding: 10px; border: 1px solid #c6d8cb; border-radius: 6px; font-family: Arial, sans-serif; font-size: 14px; box-sizing: border-box; }
+        .botao { padding: 11px 18px; background: #176b3b; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .botao-secundario { display: inline-block; padding: 11px 16px; background: #e2ebe4; color: #25352b; text-decoration: none; border-radius: 6px; font-weight: bold; margin-left: 8px; }
+        footer { text-align: center; padding: 24px; color: #64756a; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Agenda Online</h1>
+        <p>IFRN — Área do Professor</p>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2 style="margin-top: 0; color: #176b3b;">Cadastrar Nova Turma</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="campo">
+                    <label>Nome da turma</label>
+                    {{ form.nome }}
+                </div>
+                <div class="campo">
+                    <label>Disciplina</label>
+                    {{ form.disciplina }}
+                </div>
+                <div class="campo">
+                    <label>Período letivo</label>
+                    {{ form.periodo }}
+                </div>
+                <div class="campo">
+                    <label>Descrição (opcional)</label>
+                    {{ form.descricao }}
+                </div>
+                <button type="submit" class="botao">Salvar Turma</button>
+                <a href="{% url 'agenda:listar_turmas' %}" class="botao-secundario">Cancelar</a>
+            </form>
+        </div>
+    </main>
+
+    <footer>Agenda Online para Professores — Projeto acadêmico</footer>
+</body>
+</html>

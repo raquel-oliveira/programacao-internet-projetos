@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main class="main-listagem">
+    <h1>Membros cadastrados</h1>
+    <p><em>Pesquise um membro cadastrado pelo nome!</em></p>
+    <form class="d-flex role="search method="POST">
+        {% csrf_token %}
+      <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="pesquisa">
+      <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+    </form>
+    <div class="conjunto-cards">
+        {% for membro in membros %}
+        <div class="card" style="width: 18rem;">
+            <div class="card-header"><b>Nome Completo:</b> <br> {{membro.nome}}</div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><b>Data de Nascimento:</b> <br> {{membro.dataNascimento}}</li>
+                {% if membro.conversao %}
+                    <li class="list-group-item"><b>Data de conversão:</b> <br> {{membro.conversao}}</li>
+                {% endif %}
+                {% if membro.batizado %}
+                    <li class="list-group-item"><b>É batizado:</b> <br>Sim</li>
+                {% else %}
+                    <li class="list-group-item"><b>É batizado:</b> <br>Não</li>
+                {% endif %}
+                <li class="list-group-item"><b>Endereço:</b> <br> {{membro.endereco}}</li>
+                <li class="list-group-item"><b>Célula que pertence:</b> <br> {{membro.celula.nome}} {{membro.celula.numero}}</li>
+                {% if membro.dataCelula %}
+                    <li class="list-group-item"><b>Data que se juntou à célula:</b> <br> {{membro.dataCelula}}</li>
+                {% else %}
+                    <li class="list-group-item"><b>Data que se juntou à célula:</b> <br> Nunca</li>
+                {% endif %}
+                <li class="list-group-item"><b>Presenças:</b> <br> {{membro.frequencia}}</li>
+                <li class="list-group-item"><b>Congregação que pertence:</b> <br> {{membro.congregacao}}</li>
+            </ul>
+            <div class="botoes-remover-editar" method="GET">
+                <a href="#" class="btn btn-primary">Editar</a>
+                <a href="{% url 'removerMembro' %}?membro={{membro.id}}" class="btn btn-primary">Remover</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

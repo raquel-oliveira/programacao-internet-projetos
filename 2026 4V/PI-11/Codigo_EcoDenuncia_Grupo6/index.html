@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoDenúncia | Resíduos Urbanos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">♻</span>
+      <div><strong>EcoDenúncia</strong><small>Gestão de resíduos urbanos</small></div>
+    </div>
+    <nav>
+      <a href="#denunciar">Fazer denúncia</a>
+      <a href="#denuncias">Denúncias</a>
+      <a href="#minhas">Minhas denúncias</a>
+      <a href="#coleta">Coleta</a>
+      <button type="button" class="btn btn-outline" id="adminOpen">Área administrativa</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Apresentação -->
+    <section class="hero">
+      <div>
+        <span class="eyebrow">CIDADE LIMPA, RESPONSABILIDADE DE TODOS</span>
+        <h1>Ajude a cuidar da nossa cidade.</h1>
+        <p>Registre pontos de descarte irregular, acompanhe denúncias e consulte os dias de coleta do seu bairro.</p>
+        <a class="btn btn-primary" href="#denunciar">Registrar uma denúncia →</a>
+      </div>
+      <div class="panel">
+        <h3>Como acompanhar sua denúncia</h3>
+        <ol class="steps">
+          <li><strong>Recebida</strong><small>A denúncia foi registrada no sistema.</small></li>
+          <li><strong>Em análise</strong><small>O local está sendo verificado.</small></li>
+          <li><strong>Resolvida</strong><small>O problema foi solucionado.</small></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Indicadores -->
+    <section class="stats">
+      <div class="stat"><strong id="totalReports">0</strong><small>Registradas</small></div>
+      <div class="stat"><strong id="openReports">0</strong><small>Em aberto</small></div>
+      <div class="stat"><strong id="resolvedReports">0</strong><small>Resolvidas</small></div>
+    </section>
+
+    <!-- Formulário -->
+    <section class="section two-columns" id="denunciar">
+      <div>
+        <span class="eyebrow">PARTICIPE</span>
+        <h2>Encontrou descarte irregular?</h2>
+        <p class="muted">Preencha as informações ao lado. Informe um local claro para ajudar a equipe responsável a encontrar o ponto.</p>
+        <div class="notice">
+          <strong>Importante</strong>
+          <p>A denúncia aparece publicamente no site, mas seu nome, CPF e celular não. Não escreva dados pessoais no título, no endereço ou na descrição.</p>
+        </div>
+      </div>
+
+      <form id="reportForm" class="panel">
+        <h3>Nova denúncia</h3>
+
+        <fieldset>
+          <legend>Seus dados (não aparecem no site)</legend>
+
+          <label for="personName">Nome completo *</label>
+          <input id="personName" required minlength="3" maxlength="100" autocomplete="name">
+
+          <div class="inline-fields">
+            <div>
+              <label for="personCpf">CPF *</label>
+              <input id="personCpf" required maxlength="14" inputmode="numeric" placeholder="000.000.000-00">
+            </div>
+            <div>
+              <label for="personPhone">Celular com DDD *</label>
+              <input id="personPhone" type="tel" required maxlength="15" autocomplete="tel-national" placeholder="(84) 90000-0000">
+            </div>
+          </div>
+        </fieldset>
+
+        <label for="reportTitle">Título da ocorrência *</label>
+        <input id="reportTitle" required maxlength="90" placeholder="Ex.: Entulho em terreno baldio">
+
+        <label for="reportCategory">Tipo de resíduo *</label>
+        <select id="reportCategory" required>
+          <option value="">Selecione uma opção</option>
+          <option>Entulho de construção</option>
+          <option>Lixo doméstico</option>
+          <option>Móveis e objetos</option>
+          <option>Poda e restos vegetais</option>
+          <option>Resíduo eletrônico</option>
+          <option>Outro</option>
+        </select>
+
+        <!-- A localização é guardada pelo JavaScript e usada para sugerir o endereço -->
+        <div class="location-box">
+          <button type="button" class="btn btn-soft" id="getLocation">📍 Usar minha localização</button>
+          <small id="locationMessage" class="muted" role="status">Opcional. Preenche o endereço automaticamente.</small>
+          <small class="credit">A localização é consultada no <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> para sugerir o endereço.</small>
+        </div>
+
+        <label for="reportLocation">Endereço ou ponto de referência *</label>
+        <input id="reportLocation" required maxlength="180" placeholder="Ex.: Rua, número ou perto de algum lugar conhecido">
+
+        <div class="inline-fields">
+          <div>
+            <label for="reportNeighborhood">Bairro *</label>
+            <input id="reportNeighborhood" required maxlength="80" placeholder="Nome do bairro">
+          </div>
+          <div>
+            <label for="reportDate">Data observada</label>
+            <input id="reportDate" type="date">
+          </div>
+        </div>
+
+        <label for="reportDescription">Descrição</label>
+        <textarea id="reportDescription" rows="3" maxlength="600" placeholder="Descreva brevemente a situação"></textarea>
+
+        <label for="reportPhoto">Foto (opcional, até 1,2 MB)</label>
+        <input id="reportPhoto" type="file" accept="image/*">
+
+        <label class="consent">
+          <input id="consent" type="checkbox" required>
+          Autorizo o uso do meu nome, CPF e celular pela administração para identificar e acompanhar esta denúncia.
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-full">Enviar denúncia</button>
+        <p id="formMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Lista de denúncias -->
+    <section class="section" id="denuncias">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ACOMPANHAMENTO</span>
+          <h2>Denúncias recentes</h2>
+        </div>
+        <div class="filters">
+          <input id="searchReports" type="search" aria-label="Buscar denúncias" placeholder="Buscar por título, bairro, rua ou tipo">
+          <select id="statusFilter" aria-label="Filtrar por status">
+            <option value="">Todos os status</option>
+            <option>Recebida</option>
+            <option>Em análise</option>
+            <option>Resolvida</option>
+          </select>
+        </div>
+      </div>
+      <div id="reportsList" class="reports-grid"></div>
+      <p id="emptyReports" class="empty-state">Carregando denúncias...</p>
+    </section>
+
+    <!-- Minhas denúncias -->
+    <section class="section" id="minhas">
+      <span class="eyebrow">SEUS REGISTROS</span>
+      <h2>Minhas denúncias</h2>
+      <p class="muted">Informe o mesmo CPF e celular do seu primeiro envio para ver ou excluir as suas denúncias.</p>
+
+      <form id="myForm" class="panel lookup">
+        <div>
+          <label for="myCpf">CPF</label>
+          <input id="myCpf" required maxlength="14" inputmode="numeric" placeholder="000.000.000-00">
+        </div>
+        <div>
+          <label for="myPhone">Celular com DDD</label>
+          <input id="myPhone" type="tel" required maxlength="15" placeholder="(84) 90000-0000">
+        </div>
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        <button type="reset" class="btn btn-outline">Limpar</button>
+      </form>
+      <p id="myMessage" class="message" role="status"></p>
+      <div id="myReports" class="reports-grid"></div>
+    </section>
+
+    <!-- Calendário de coleta -->
+    <section class="section two-columns collection" id="coleta">
+      <div>
+        <span class="eyebrow">INFORMAÇÃO ÚTIL</span>
+        <h2>Calendário de coleta</h2>
+        <p class="muted">Consulte os dias de coleta de cada bairro. Os dados são exemplos e devem ser atualizados pela administração municipal.</p>
+      </div>
+      <div class="panel">
+        <div class="collection-row"><span class="day">SEG / QUI</span><div><strong>Centro</strong><small>Coleta domiciliar — manhã</small></div></div>
+        <div class="collection-row"><span class="day">TER / SEX</span><div><strong>Jardim das Flores</strong><small>Coleta domiciliar — manhã</small></div></div>
+        <div class="collection-row"><span class="day">QUA / SÁB</span><div><strong>Nova Esperança</strong><small>Coleta domiciliar — tarde</small></div></div>
+        <p class="muted">Calendário demonstrativo. Confirme os horários oficiais com o serviço municipal.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé: os contatos são exemplos. Troque somente por dados oficiais e autorizados -->
+  <footer id="contato">
+    <div class="footer-columns">
+      <div>
+        <h3>♻ EcoDenúncia</h3>
+        <p>Canal para registrar e acompanhar pontos de descarte irregular de resíduos.</p>
+        <details>
+          <summary>Como usamos seus dados</summary>
+          <p>Nome, CPF e celular servem para identificar a denúncia e permitir sua consulta. Eles não aparecem no site. Ao usar a localização, as coordenadas são salvas e consultadas no OpenStreetMap. Para pedir a exclusão dos seus dados, use o e-mail de contato.</p>
+        </details>
+      </div>
+
+      <div>
+        <h3>Contato (dados de exemplo)</h3>
+        <ul>
+          <li><strong>Órgão:</strong> Setor de limpeza urbana</li>
+          <li><strong>Telefone:</strong> (84) 0000-0000</li>
+          <li><strong>E-mail:</strong> contato@example.com</li>
+          <li><strong>Endereço:</strong> Rua Exemplo, 000 — Centro</li>
+          <li><strong>Atendimento:</strong> segunda a sexta, das 8h às 14h</li>
+        </ul>
+      </div>
+
+      <nav aria-label="Links do rodapé">
+        <h3>Acesso rápido</h3>
+        <a href="#denunciar">Fazer denúncia</a>
+        <a href="#denuncias">Denúncias</a>
+        <a href="#minhas">Minhas denúncias</a>
+        <a href="#coleta">Coleta</a>
+      </nav>
+    </div>
+
+    <small class="footer-bottom">Protótipo acadêmico • São Gonçalo do Amarante/RN • Não é um canal oficial.</small>
+  </footer>
+
+  <!-- Janela da área administrativa -->
+  <dialog id="adminModal">
+    <div class="modal-content">
+      <button type="button" class="modal-close" id="adminClose" aria-label="Fechar">×</button>
+
+      <div id="adminLoginView">
+        <span class="eyebrow">ACESSO RESTRITO</span>
+        <h2>Área administrativa</h2>
+        <p class="muted">Entre para gerenciar as denúncias.</p>
+        <form id="adminLoginForm">
+          <label for="adminUser">Usuário</label>
+          <input id="adminUser" required autocomplete="username" value="admin">
+          <label for="adminPassword">Senha</label>
+          <input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Senha de demonstração">
+          <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+          <p class="muted">Demonstração: usuário <b>admin</b> e senha <b>admin123</b>.</p>
+          <p id="loginMessage" class="message error" role="status"></p>
+        </form>
+      </div>
+
+      <div id="adminDashboard" class="hidden">
+        <span class="eyebrow">PAINEL</span>
+        <h2>Gerenciar denúncias</h2>
+        <p class="muted">Altere o status ou exclua um registro. A exclusão é permanente.</p>
+        <div id="adminSummary" class="admin-summary"></div>
+        <p id="adminMessage" class="message" role="status"></p>
+        <div id="adminReports"></div>
+        <button type="button" class="btn btn-outline" id="adminLogout">Sair</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>

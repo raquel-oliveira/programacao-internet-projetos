@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+{% block content %} 
+<main>
+    <h1>Cadastro de células</h1>
+    <form class="form-cadastro" method="post"  action="{% url 'cadastroC' %}">
+        {% csrf_token %}
+        <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" name="novaCelula" id="novaCelula" onchange="checkMarcar()" value="True">
+            <label class="form-check-label" for="novaCelula">Nova célula</label>
+        </div>
+        <div class="inputs-cadastro">
+            <div class="input" id="divCelula">
+               <label for="celula">Selecione a célula</label>
+                <select id="celula" name="celula">
+                    {% for celula in celulas %}
+                        <option value="{{ celula.pk }}">{{ celula.nome }} {{ celula.numero }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="input">
+                <label for="lider">Selecione o líder</label>
+                <select id="lider" name="lider">
+                    {% for lider in lideres %}
+                        <option value="{{ lider.pk }}">{{ lider.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="input" id="divNome">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" placeholder="Nome da célula" name="nome">
+            </div>
+            <div class="input">
+                <label for="endereço">Endereço</label>
+                <input type="text" id="Endereço" placeholder="Digite o endereço da célula" name="endereco">
+            </div>
+            <div class="submit">
+                 <input type="submit" id="submit" value="Cadastrar célula" >
+            </div>
+        </div>
+    </form>
+    <script src="../../static/js/scriptCadastroCelula.js"></script>
+</main>
+{% endblock %}

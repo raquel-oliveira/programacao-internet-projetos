@@ -1,0 +1,66 @@
+{% extends 'jogo/base.html' %}
+
+{% block title %}{% if sessao %}{{ sessao.disciplina.nome }}{% else %}{{ disciplina.nome }}{% endif %} — IFQuest{% endblock %}
+
+{% block conteudo %}
+{% if sem_vidas %}
+<div class="question-card">
+  <h2>Suas vidas acabaram</h2>
+  <p>Você recupera todas as vidas na próxima virada do dia. Volte depois para continuar estudando.</p>
+  <div class="stat-chip">❤️ {{ aluno.vidas }}/5 vidas</div>
+  <p class="mt-4 mb-0">
+    <a class="btn btn-primary" href="{% url 'jogo:tabuleiro' %}">Voltar às matérias</a>
+  </p>
+</div>
+{% else %}
+<div class="question-card">
+  <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+    <p class="mb-0" style="color: var(--color-text-muted);">❤️ {{ aluno.vidas }}/5 vidas</p>
+    <p class="mb-0" style="color: var(--color-text-muted);">🔥 {{ aluno.streak_atual }} dias de sequência</p>
+  </div>
+  <p style="color: var(--color-text-muted); margin-bottom: 8px;">
+    {{ sessao.disciplina.nome }} · Nível: {{ questao.get_nivel_display }}
+  </p>
+
+  {% if feedback %}
+    {% if correta %}
+      <div class="feedback-banner certo">Resposta certa!</div>
+    {% else %}
+      <div class="feedback-banner errado">
+        Resposta errada. A alternativa certa era "{{ resposta_correta|upper }}".
+      </div>
+    {% endif %}
+
+    <div class="question-text">{{ questao.enunciado }}</div>
+
+    <div class="option-list">
+      <div class="option-btn {% if resposta_correta == 'a' %}correct{% endif %}">{{ questao.alternativa_a }}</div>
+      <div class="option-btn {% if resposta_correta == 'b' %}correct{% endif %}">{{ questao.alternativa_b }}</div>
+      <div class="option-btn {% if resposta_correta == 'c' %}correct{% endif %}">{{ questao.alternativa_c }}</div>
+      <div class="option-btn {% if resposta_correta == 'd' %}correct{% endif %}">{{ questao.alternativa_d }}</div>
+      {% if questao.alternativa_e %}
+        <div class="option-btn {% if resposta_correta == 'e' %}correct{% endif %}">{{ questao.alternativa_e }}</div>
+      {% endif %}
+    </div>
+
+    <p style="margin-top: 24px;">
+      <a class="btn btn-primary" href="{% url 'jogo:quiz' sessao.disciplina.id %}">Próxima questão</a>
+    </p>
+
+  {% else %}
+    <div class="question-text">{{ questao.enunciado }}</div>
+
+    <form method="post" action="{% url 'jogo:responder' questao.id %}" class="option-list">
+      {% csrf_token %}
+      <button type="submit" name="resposta" value="a" class="option-btn">{{ questao.alternativa_a }}</button>
+      <button type="submit" name="resposta" value="b" class="option-btn">{{ questao.alternativa_b }}</button>
+      <button type="submit" name="resposta" value="c" class="option-btn">{{ questao.alternativa_c }}</button>
+      <button type="submit" name="resposta" value="d" class="option-btn">{{ questao.alternativa_d }}</button>
+      {% if questao.alternativa_e %}
+        <button type="submit" name="resposta" value="e" class="option-btn">{{ questao.alternativa_e }}</button>
+      {% endif %}
+    </form>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

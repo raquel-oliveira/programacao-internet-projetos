@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container-sm">
+    <h2>Atualização de Manutenção</h2>
+    <hr>
+    <form method="POST" action="{% url 'editar_manutencoes' manutencao.id %}">
+        {% csrf_token %}
+
+        <!-- Máquina -->
+        <div class="mb-3" id="input">
+            <label for="{{form.maquina.id_for_label}}">{{form.maquina.label}}</label>
+            {{form.maquina}}
+            
+            {% for error in form.maquina.errors%}
+            <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Técnico -->
+        <div class=" mb-3" id="input">
+            <label for="{{form.tecnico.id_for_label}}">{{form.tecnico.label}}</label>
+            {{form.tecnico}}
+            
+            {% for error in form.tecnico.errors%}
+                <div>{{ error }}</div>
+            {% endfor %}
+        </div>  
+
+        <!-- Procedimento -->
+        <div class="mb-3" id="input">
+            <label for="{{form.procedimento.id_for_label}}">{{form.procedimento.label}}</label>
+            {{form.procedimento}}
+            
+            {% for error in form.procedimento.errors%}
+                <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+        
+        <!-- Data entrada -->
+        <div class=" mb-3" id="input">
+            <label for="{{form.data.id_for_label}}">{{form.data.label}}</label>
+            {{form.data}}
+            
+            {% for error in form.data.errors%}
+                <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <hr>
+        <div class="d-grid gap-2 col-6 mx-auto">
+            <button type="submit">Atualizar informações da manutenção</button>
+            <a href="{% url 'ver_manutencoes'%}">Cancelar atualização da manutenção</a>
+        </div>
+    </form>
+</main>
+{% endblock %}

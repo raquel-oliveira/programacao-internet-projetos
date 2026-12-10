@@ -1,0 +1,61 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css/style.css'%}">
+    <title>Tela login</title>
+</head>
+<body>
+    <div id="titulo">
+        <h1>SICAM-LAMAC</h1>
+        <h2>Sistema de Cadastro para a Manutenção de Máquinas no LAMAC</h2>
+    </div>
+    <main class="container-sm">
+        <h2>Faça Login</h2>
+        <form method="POST" action="{% url 'login_usuario'%}">
+            {% csrf_token %}
+
+            <!-- matricula -->
+            <div class="mb-3" id="input">
+                <label for="{{ form.matricula.id_for_label}}">{{ form.matricula.label}}</label>
+                {{form.matricula}}
+                
+                {% for error in form.matricula.errors %}
+                <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <!-- senha -->
+            <div class="mb-3" id="input">
+                <label for="{{ form.senha.id_for_label}}">{{form.senha.label}}</label>
+                {{ form.senha }}
+
+                {% for error in form.senha.errors %}
+                <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+            
+            <div class="d-grid gap-2 col-6 mx-auto">
+                <button type="submit" class="btn btn-primary">Entrar</button>
+                <a href="{% url 'cadastro_usuario'%}">Não tem conta? Cadastre-se</a>
+            </div>
+        </form>
+    </main>
+        
+    <!-- Error -->
+    <div class="erro-login">
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger"
+            role="alert" style="z-index: 1080;">
+            {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    
+    <script src="{% static 'js/tempo.js' %}"></script>
+</body>
+</html>
